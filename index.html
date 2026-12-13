@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="google-adsense-account" content="ca-pub-5726177251340565">
 <meta name="description" content="BambuDev — free developer and SRE tools that run entirely in your browser: JSON, YAML, JWT, cron, subnet and chmod calculators, HTTP status codes, text diff, JSON/CSV, Base64, UUID, password and token generators and more.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2245%22%20height%3D%2245%22%20rx%3D%2212%22%20fill%3D%22%230e5c30%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%227%22%20width%3D%226%22%20height%3D%2234%22%20rx%3D%223%22%20fill%3D%22%237ee2a8%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2217.5%22%20width%3D%226%22%20height%3D%222.4%22%20fill%3D%22%230e5c30%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2228.5%22%20width%3D%226%22%20height%3D%222.4%22%20fill%3D%22%230e5c30%22%2F%3E%3Cpath%20d%3D%22M26%2016.5%2019.5%2024%2026%2031.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32.5%2014.5%2028%2033.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffd166%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M36%2016.5%2042.5%2024%2036%2031.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <title>BambuDev</title>
@@ -46,7 +47,7 @@ header{
   position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
   backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
 }
-.header-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.header-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:-.01em;background:none;border:0;padding:4px 0;color:var(--ink)}
 .brand .dev{color:var(--accent)}
 .brand svg{flex:none}
@@ -162,6 +163,19 @@ input[type=range]{accent-color:var(--accent);min-height:36px}
 .match-list li{margin:4px 0;word-break:break-word}
 footer{border-top:1px solid var(--line);padding:26px 20px 40px;text-align:center;color:var(--muted);font-size:.88rem}
 footer .mono{color:var(--accent);font-weight:600}
+.family-badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:600;color:var(--muted);text-decoration:none;min-height:36px;white-space:nowrap}
+.family-badge:hover{color:var(--accent);border-color:var(--accent)}
+.family-badge svg{flex:none}
+.lang-switch{margin-left:auto}
+.ad-slot{max-width:1080px;margin:0 auto;padding:0 20px;overflow:hidden}
+.ad-slot ins{display:block;max-width:100%}
+.ad-slot ins[data-ad-status="unfilled"]{display:none !important}
+.ad-slot:has(ins[data-ad-status="filled"]){padding-bottom:28px}
+footer a{color:var(--accent);font-weight:600;text-decoration:none;padding:6px 2px;display:inline-block}
+footer .fam-title{font-weight:700;color:var(--ink);margin-bottom:10px}
+footer nav.fam-nav{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;max-width:920px;margin:0 auto 14px}
+footer nav.fam-nav a{padding:6px 2px}
+footer nav.fam-nav a.current{color:var(--ink);background:var(--accent-soft);border-radius:999px;padding:6px 12px}
 @media (max-width:640px){
   .two-col{grid-template-columns:1fr}
   .kv{grid-template-columns:1fr}
@@ -224,10 +238,8 @@ footer .mono{color:var(--accent);font-weight:600}
 @media (max-width:640px){ .http-row{flex-wrap:wrap} .chmod-grid .cg-row{font-size:.85rem} }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 </style>
-<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XKNFJ2JWL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3XKNFJ2JWL');</script>
-<!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5726177251340565" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -237,6 +249,7 @@ footer .mono{color:var(--accent);font-weight:600}
       <svg class="logo" width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#0e5c30"/><rect x="8" y="7" width="6" height="34" rx="3" fill="#7ee2a8"/><rect x="8" y="17.5" width="6" height="2.4" fill="#0e5c30"/><rect x="8" y="28.5" width="6" height="2.4" fill="#0e5c30"/><path d="M26 16.5 19.5 24 26 31.5" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.5 14.5 28 33.5" fill="none" stroke="#ffd166" stroke-width="3.6" stroke-linecap="round"/><path d="M36 16.5 42.5 24 36 31.5" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Bambu<span class="dev">Dev</span></span>
     </button>
+    <a class="family-badge" href="https://mariobignami.github.io/" target="_blank" rel="noopener"><svg width="11" height="16" viewBox="0 0 12 18" aria-hidden="true"><rect x="3" y="0" width="6" height="18" rx="3" fill="#2e9e6b"/><rect x="3" y="5.4" width="6" height="1.6" fill="var(--surface)"/><rect x="3" y="11.4" width="6" height="1.6" fill="var(--surface)"/></svg><span id="familyBadgeText">Família Bambu</span></a>
     <div class="header-spacer"></div>
     <nav class="lang-switch" aria-label="Language">
       <button data-lang="pt" aria-pressed="false">PT</button>
@@ -278,8 +291,27 @@ footer .mono{color:var(--accent);font-weight:600}
   </section>
 </main>
 
+<div class="ad-slot"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5726177251340565" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+
 <footer>
-  <span class="mono">BambuDev</span> · <span id="footerText"></span>
+  <div class="fam-title" id="famTitle">Família Bambu</div>
+  <nav class="fam-nav" aria-label="Bambu">
+    <a href="https://mariobignami.github.io/" target="_blank" rel="noopener" id="portalLink">Portal Bambu</a>
+    <a href="https://mariobignami.github.io/bambupdf/" target="_blank" rel="noopener">BambuPDF</a>
+    <a href="https://mariobignami.github.io/bambu-video/" target="_blank" rel="noopener">BambuVídeo</a>
+    <a href="https://mariobignami.github.io/bambu-audio/" target="_blank" rel="noopener">BambuÁudio</a>
+    <a href="https://mariobignami.github.io/bambu-foto/" target="_blank" rel="noopener">BambuFoto</a>
+    <a href="https://mariobignami.github.io/bambu-qr/" target="_blank" rel="noopener">BambuQR</a>
+    <a href="https://mariobignami.github.io/bambu-curriculo/" target="_blank" rel="noopener">BambuCurrículo</a>
+    <a href="https://mariobignami.github.io/bambu-calc/" target="_blank" rel="noopener">BambuCalc</a>
+    <a href="https://mariobignami.github.io/bambu-dev/" target="_blank" rel="noopener" class="current" aria-current="page">BambuDev</a>
+    <a href="https://mariobignami.github.io/bambu-negocio/" target="_blank" rel="noopener">BambuNegócio</a>
+    <a href="https://mariobignami.github.io/bambu-texto/" target="_blank" rel="noopener">BambuTexto</a>
+    <a href="https://mariobignami.github.io/bambu-moeda/" target="_blank" rel="noopener">BambuMoeda</a>
+    <a href="https://mariobignami.github.io/fipefacil/" target="_blank" rel="noopener">FipeFácil</a>
+  </nav>
+  <div><span class="mono">BambuDev</span> · <span id="footerText"></span></div>
 </footer>
 <script>
 "use strict";
@@ -303,15 +335,17 @@ var STR = {
   heroTitle: L('Ferramentas de dev e SRE, <span class="hl">sem sair do navegador</span>',
                'Dev and SRE tools, <span class="hl">right in your browser</span>',
                'Herramientas de dev y SRE, <span class="hl">sin salir del navegador</span>'),
-  heroSub: L("JSON, JWT, cron, sub-redes, senhas e muito mais. Grátis, sem cadastro e sem enviar nada para servidor.",
-             "JSON, JWT, cron, subnets, passwords and much more. Free, no sign-up, and nothing is sent to a server.",
-             "JSON, JWT, cron, subredes, contraseñas y mucho más. Gratis, sin registro y sin enviar nada a un servidor."),
+  heroSub: L("JSON, JWT, cron, sub-redes, senhas e muito mais. Grátis, sem cadastro e sem enviar o conteúdo das ferramentas para servidor.",
+             "JSON, JWT, cron, subnets, passwords and much more. Free, no sign-up, and your tool content is never sent to a server.",
+             "JSON, JWT, cron, subredes, contraseñas y mucho más. Gratis, sin registro y sin enviar el contenido de las herramientas a un servidor."),
   searchPh: L("Buscar ferramenta… (ex.: jwt, cron, senha)","Search tools… (e.g. jwt, cron, password)","Buscar herramienta… (ej.: jwt, cron, contraseña)"),
-  privacy: L("Tudo roda no seu aparelho. Nenhum dado sai daqui.","Everything runs on your device. No data leaves it.","Todo se ejecuta en tu dispositivo. Ningún dato sale de aquí."),
+  privacy: L("As ferramentas rodam no seu aparelho: o conteúdo que você cola ou gera não sai daqui.","The tools run on your device: the content you paste or generate never leaves it.","Las herramientas se ejecutan en tu dispositivo: el contenido que pegas o generas no sale de aquí."),
   all: L("Todas","All","Todas"),
   noResults: L("Nenhuma ferramenta encontrada para essa busca.","No tools found for that search.","Ninguna herramienta encontrada para esa búsqueda."),
   back: L("← Todas as ferramentas","← All tools","← Todas las herramientas"),
   footer: L("feito para quem vive no terminal. Grátis para sempre.","made for people who live in the terminal. Free forever.","hecho para quienes viven en la terminal. Gratis para siempre."),
+  familyBadge: L("Família Bambu","Bambu Family","Familia Bambú"),
+  portalLabel: L("Portal Bambu","Bambu Portal","Portal Bambú"),
   copy: L("Copiar","Copy","Copiar"),
   copied: L("Copiado ✓","Copied ✓","Copiado ✓"),
   clear: L("Limpar","Clear","Limpiar"),
@@ -590,6 +624,9 @@ function renderHome(){
     " · <b>3</b> " + esc(t("langsWord")) + " · <b>100%</b> " + esc(t("inBrowser"));
   $("#noResults").textContent = t("noResults");
   $("#footerText").textContent = t("footer");
+  $("#familyBadgeText").textContent = t("familyBadge");
+  $("#famTitle").textContent = t("familyBadge");
+  $("#portalLink").textContent = t("portalLabel");
   $("#backBtn").textContent = t("back");
   document.querySelectorAll(".lang-switch button").forEach(function(b){
     b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
@@ -911,9 +948,9 @@ RENDERERS.jwt = function(body){
     '<div class="btn-row"><button type="button" class="btn" id="jwtExample">'+esc(t("example"))+'</button>'+
     '<button type="button" class="btn" id="jwtClear">'+esc(t("clear"))+'</button></div>'+
     '<div class="msg warn" style="display:block">'+esc(tt(L(
-      "Apenas decodifica: a assinatura NÃO é validada. Nunca cole token de produção em site que você não confia — aqui nada sai do seu aparelho.",
-      "Decode only: the signature is NOT verified. Never paste a production token into a site you don't trust — here nothing leaves your device.",
-      "Solo decodifica: la firma NO se verifica. Nunca pegues un token de producción en un sitio en el que no confíes — aquí nada sale de tu dispositivo.")))+'</div>'+
+      "Apenas decodifica: a assinatura NÃO é validada. Nunca cole token de produção em site que você não confia — aqui o token não sai do seu aparelho.",
+      "Decode only: the signature is NOT verified. Never paste a production token into a site you don't trust — here the token never leaves your device.",
+      "Solo decodifica: la firma NO se verifica. Nunca pegues un token de producción en un sitio en el que no confíes — aquí el token no sale de tu dispositivo.")))+'</div>'+
     '<div class="msg" id="jwtMsg"></div><div id="jwtResult"></div></div>';
   var input = $("#jwtIn", body), msg = $("#jwtMsg", body), result = $("#jwtResult", body);
   function run(){
