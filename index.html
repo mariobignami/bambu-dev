@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="BambuDev — free developer and SRE tools that run entirely in your browser: JSON, YAML, JWT, cron, subnet calculator, Base64, UUID, password generator and more.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='13' y='2' width='6' height='28' rx='3' fill='%2322a35a'/%3E%3Crect x='13' y='10' width='6' height='2.4' fill='%230e5c30'/%3E%3Crect x='13' y='20' width='6' height='2.4' fill='%230e5c30'/%3E%3C/svg%3E">
+<meta name="description" content="BambuDev — free developer and SRE tools that run entirely in your browser: JSON, YAML, JWT, cron, subnet and chmod calculators, HTTP status codes, text diff, JSON/CSV, Base64, UUID, password and token generators and more.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2245%22%20height%3D%2245%22%20rx%3D%2212%22%20fill%3D%22%230e5c30%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%227%22%20width%3D%226%22%20height%3D%2234%22%20rx%3D%223%22%20fill%3D%22%237ee2a8%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2217.5%22%20width%3D%226%22%20height%3D%222.4%22%20fill%3D%22%230e5c30%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2228.5%22%20width%3D%226%22%20height%3D%222.4%22%20fill%3D%22%230e5c30%22%2F%3E%3Cpath%20d%3D%22M26%2016.5%2019.5%2024%2026%2031.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32.5%2014.5%2028%2033.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffd166%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M36%2016.5%2042.5%2024%2036%2031.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <title>BambuDev</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -174,6 +174,54 @@ footer .mono{color:var(--accent);font-weight:600}
   .panel{padding:16px}
 }
 @media (max-width:380px){ .grid{grid-template-columns:1fr} }
+
+/* ---------- logo, favorites, recents ---------- */
+.brand .logo{border-radius:11px;box-shadow:0 4px 14px rgba(14,92,48,.35);flex:none}
+.quick{max-width:760px;margin:26px auto 0;text-align:left}
+.quick:empty{display:none}
+.quick h2{font-size:.92rem;margin:16px 0 9px;display:flex;align-items:center;gap:8px}
+.quick h2 .clear-recents{margin-left:auto;border:0;background:none;color:var(--muted);font-size:.8rem;font-weight:600;padding:4px 6px;min-height:32px}
+.quick-row{display:flex;gap:8px;flex-wrap:wrap}
+.quick-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);
+  border-radius:999px;padding:7px 14px 7px 8px;min-height:38px;font-weight:600;font-size:.88rem;box-shadow:var(--shadow)}
+.quick-pill .glyph{width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+  display:inline-flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;flex:none}
+.quick-pill:hover{border-color:var(--accent)}
+.card-wrap{position:relative;display:flex}
+.card-wrap .card{flex:1;width:100%}
+.star-btn{position:absolute;top:8px;right:8px;width:38px;height:38px;border:0;border-radius:50%;
+  background:transparent;color:var(--muted);font-size:1.25rem;line-height:1;display:flex;align-items:center;justify-content:center;z-index:2}
+.star-btn:hover{background:var(--accent-soft)}
+.star-btn[aria-pressed="true"]{color:#e0a800}
+.tool-head .star-btn{position:static;width:44px;height:44px;border:1px solid var(--line);background:var(--surface);flex:none;margin-left:auto}
+.hero-stats{margin-top:12px;color:var(--muted);font-size:.86rem;font-weight:600}
+.hero-stats b{color:var(--accent);font-family:"IBM Plex Mono",monospace}
+/* ---------- chmod / http / diff ---------- */
+.chmod-grid{display:grid;grid-template-columns:auto repeat(3,1fr);gap:8px;align-items:center;margin-top:6px}
+.chmod-grid .cg-head{font-weight:700;font-size:.88rem;text-align:center;color:var(--muted)}
+.chmod-grid .cg-row{font-weight:600;font-size:.92rem;padding-right:6px}
+.chmod-grid label{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);
+  border-radius:10px;padding:10px 4px;min-height:46px;cursor:pointer;font-family:"IBM Plex Mono",monospace;font-weight:600;background:var(--bg)}
+.chmod-grid label:has(input:checked){background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.chmod-grid input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.http-list{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.http-row{display:flex;gap:13px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:var(--bg)}
+.http-code{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1rem;border-radius:8px;padding:4px 9px;flex:none;color:#fff}
+.http-code.c1{background:#5b7a99}.http-code.c2{background:#178a4c}.http-code.c3{background:#7a5ba6}
+.http-code.c4{background:#c26a00}.http-code.c5{background:#b3261e}
+.http-row h3{margin:1px 0 2px;font-size:.98rem}
+.http-row p{margin:0;color:var(--muted);font-size:.9rem}
+.http-row .copy-btn{margin-left:auto}
+.diff-out{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  font-family:"IBM Plex Mono",monospace;font-size:.87rem;line-height:1.6}
+.diff-line{padding:2px 12px;white-space:pre-wrap;word-break:break-word}
+.diff-line.add{background:rgba(23,138,76,.16)}
+.diff-line.del{background:rgba(179,38,30,.14)}
+.diff-line .sign{display:inline-block;width:1.1em;font-weight:700;user-select:none}
+.diff-line.add .sign{color:var(--ok)}
+.diff-line.del .sign{color:#d64545}
+.diff-stats{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-weight:600;font-size:.92rem}
+@media (max-width:640px){ .http-row{flex-wrap:wrap} .chmod-grid .cg-row{font-size:.85rem} }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 </style>
 </head>
@@ -181,7 +229,7 @@ footer .mono{color:var(--accent);font-weight:600}
 <header>
   <div class="header-in">
     <button class="brand" id="brandBtn" aria-label="BambuDev">
-      <svg width="20" height="30" viewBox="0 0 32 48" aria-hidden="true"><rect x="12" y="1" width="8" height="46" rx="4" fill="#22a35a"/><rect x="12" y="14" width="8" height="3" fill="#0e5c30"/><rect x="12" y="29" width="8" height="3" fill="#0e5c30"/><path d="M20 8c6-4 10-4 12-4-1 4-4 8-12 8z" fill="#2fbf71"/></svg>
+      <svg class="logo" width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#0e5c30"/><rect x="8" y="7" width="6" height="34" rx="3" fill="#7ee2a8"/><rect x="8" y="17.5" width="6" height="2.4" fill="#0e5c30"/><rect x="8" y="28.5" width="6" height="2.4" fill="#0e5c30"/><path d="M26 16.5 19.5 24 26 31.5" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.5 14.5 28 33.5" fill="none" stroke="#ffd166" stroke-width="3.6" stroke-linecap="round"/><path d="M36 16.5 42.5 24 36 31.5" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Bambu<span class="dev">Dev</span></span>
     </button>
     <div class="header-spacer"></div>
@@ -202,11 +250,13 @@ footer .mono{color:var(--accent);font-weight:600}
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         <input id="searchInput" type="search" autocomplete="off">
       </div>
+      <p class="hero-stats" id="heroStats"></p>
       <p class="privacy-note">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
         <span id="privacyNote"></span>
       </p>
     </div>
+    <div class="quick" id="quickSections"></div>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
     <p class="no-results" id="noResults"></p>
@@ -217,6 +267,7 @@ footer .mono{color:var(--accent);font-weight:600}
     <div class="tool-head">
       <div class="glyph" id="toolGlyph"></div>
       <div><h2 id="toolTitle"></h2><p id="toolDesc"></p></div>
+      <button type="button" class="star-btn" id="toolStar" aria-pressed="false">☆</button>
     </div>
     <div id="toolBody"></div>
   </section>
@@ -266,9 +317,17 @@ var STR = {
   convert: L("Converter","Convert","Convertir"),
   invalid: L("Entrada inválida. Confira e tente de novo.","Invalid input. Check it and try again.","Entrada no válida. Revísala e inténtalo de nuevo."),
   catData: L("Dados e formatos","Data & formats","Datos y formatos"),
-  catNet: L("Rede e tempo","Network & time","Red y tiempo"),
+  catNet: L("Rede, tempo e sistema","Network, time & system","Red, tiempo y sistema"),
   catEnc: L("Codificação e hash","Encoding & hash","Codificación y hash"),
-  catGen: L("Geradores","Generators","Generadores")
+  catGen: L("Geradores","Generators","Generadores"),
+  favorites: L("Favoritos","Favorites","Favoritos"),
+  recents: L("Recentes","Recent","Recientes"),
+  clearRecents: L("Limpar recentes","Clear recent","Borrar recientes"),
+  favAdd: L("Adicionar aos favoritos","Add to favorites","Añadir a favoritos"),
+  favRemove: L("Remover dos favoritos","Remove from favorites","Quitar de favoritos"),
+  toolsWord: L("ferramentas","tools","herramientas"),
+  langsWord: L("idiomas","languages","idiomas"),
+  inBrowser: L("no navegador","in your browser","en tu navegador")
 };
 function t(key){ var s = STR[key]; return s ? (s[lang] || s.en) : key; }
 function tt(obj){ return obj[lang] || obj.en; }
@@ -333,7 +392,31 @@ var TOOLS = [
  {id:"color", cat:"catGen", glyph:"◐",
   name:L("Conversor de cores","Color Converter","Conversor de colores"),
   desc:L("HEX, RGB e HSL com paleta de tons.","HEX, RGB and HSL with a shade palette.","HEX, RGB y HSL con paleta de tonos."),
-  kw:"color cor hex rgb hsl converter picker"}
+  kw:"color cor hex rgb hsl converter picker"},
+ {id:"chmod", cat:"catNet", glyph:"755",
+  name:L("Calculadora chmod","chmod Calculator","Calculadora chmod"),
+  desc:L("Permissões Unix: numérico, simbólico e comando pronto.","Unix permissions: numeric, symbolic and ready command.","Permisos Unix: numérico, simbólico y comando listo."),
+  kw:"chmod permission permissao unix linux rwx 755 644"},
+ {id:"http", cat:"catNet", glyph:"404",
+  name:L("Códigos HTTP","HTTP Status Codes","Códigos HTTP"),
+  desc:L("Buscar código HTTP e ver o que ele significa.","Look up an HTTP code and what it means.","Busca un código HTTP y qué significa."),
+  kw:"http status code codigo 404 500 200 erro error"},
+ {id:"diff", cat:"catData", glyph:"±",
+  name:L("Comparador de textos","Text Diff","Comparador de textos"),
+  desc:L("Diferenças linha a linha entre dois textos.","Line-by-line differences between two texts.","Diferencias línea a línea entre dos textos."),
+  kw:"diff compare comparar textos diferenca merge"},
+ {id:"case", cat:"catData", glyph:"aA",
+  name:L("Conversor de caixa","Case Converter","Conversor de mayúsculas"),
+  desc:L("MAIÚSCULAS, camelCase, snake_case, kebab-case e mais.","UPPERCASE, camelCase, snake_case, kebab-case and more.","MAYÚSCULAS, camelCase, snake_case, kebab-case y más."),
+  kw:"case camelcase snake_case kebab maiusculas minusculas converter texto"},
+ {id:"jsoncsv", cat:"catData", glyph:"CSV",
+  name:L("JSON ⇄ CSV","JSON ⇄ CSV","JSON ⇄ CSV"),
+  desc:L("Converter lista JSON para CSV e CSV para JSON.","Convert a JSON list to CSV and CSV to JSON.","Convierte una lista JSON a CSV y CSV a JSON."),
+  kw:"json csv convert converter planilha spreadsheet tabela"},
+ {id:"token", cat:"catGen", glyph:"tok",
+  name:L("Gerador de token","Token Generator","Generador de tokens"),
+  desc:L("String aleatória segura com tamanho e alfabeto à escolha.","Secure random string with your length and alphabet.","Cadena aleatoria segura con longitud y alfabeto a elegir."),
+  kw:"token random aleatorio string secret segredo api key gerar"}
 ];
 var CATS = ["catData","catNet","catEnc","catGen"];
 
@@ -408,6 +491,87 @@ function relTime(date){
   return tt(L("agora mesmo","just now","ahora mismo"));
 }
 
+/* ================= favorites & recents ================= */
+function loadList(key){
+  try{
+    var v = JSON.parse(localStorage.getItem(key) || "[]");
+    if(!Array.isArray(v)) return [];
+    return v.filter(function(id){ return TOOLS.some(function(t){ return t.id === id; }); });
+  }catch(e){ return []; }
+}
+function saveList(key, list){ try{ localStorage.setItem(key, JSON.stringify(list)); }catch(e){} }
+var favorites = loadList("bambudev-favorites");
+var recents = loadList("bambudev-recents");
+function isFav(id){ return favorites.indexOf(id) >= 0; }
+function toggleFav(id){
+  if(isFav(id)) favorites = favorites.filter(function(x){ return x !== id; });
+  else favorites.push(id);
+  saveList("bambudev-favorites", favorites);
+  renderHome();
+  if(currentTool) syncToolStar();
+}
+function pushRecent(id){
+  recents = [id].concat(recents.filter(function(x){ return x !== id; })).slice(0, 8);
+  saveList("bambudev-recents", recents);
+}
+function toolById(id){
+  var found = null;
+  TOOLS.forEach(function(x){ if(x.id === id) found = x; });
+  return found;
+}
+function starBtn(tool){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "star-btn";
+  var fav = isFav(tool.id);
+  b.textContent = fav ? "\u2605" : "\u2606";
+  b.setAttribute("aria-pressed", fav ? "true" : "false");
+  b.setAttribute("aria-label", (fav ? t("favRemove") : t("favAdd")) + ": " + tt(tool.name));
+  b.title = fav ? t("favRemove") : t("favAdd");
+  b.addEventListener("click", function(ev){ ev.stopPropagation(); toggleFav(tool.id); });
+  return b;
+}
+function syncToolStar(){
+  var b = $("#toolStar");
+  if(!b || !currentTool) return;
+  var fav = isFav(currentTool.id);
+  b.textContent = fav ? "\u2605" : "\u2606";
+  b.setAttribute("aria-pressed", fav ? "true" : "false");
+  b.setAttribute("aria-label", (fav ? t("favRemove") : t("favAdd")) + ": " + tt(currentTool.name));
+  b.title = fav ? t("favRemove") : t("favAdd");
+}
+function renderQuick(){
+  var box = $("#quickSections");
+  box.innerHTML = "";
+  var q = ($("#searchInput").value || "").trim();
+  if(q) return;
+  function section(title, ids, clearBtn){
+    if(!ids.length) return;
+    var h = document.createElement("h2");
+    h.textContent = title;
+    if(clearBtn){
+      var c = document.createElement("button");
+      c.type = "button"; c.className = "clear-recents"; c.textContent = t("clearRecents");
+      c.addEventListener("click", function(){
+        recents = []; saveList("bambudev-recents", recents); renderQuick();
+      });
+      h.appendChild(c);
+    }
+    box.appendChild(h);
+    var row = document.createElement("div"); row.className = "quick-row";
+    ids.forEach(function(id){
+      var tool = toolById(id); if(!tool) return;
+      var pill = document.createElement("button");
+      pill.type = "button"; pill.className = "quick-pill";
+      pill.innerHTML = '<span class="glyph">'+esc(tool.glyph)+'</span>'+esc(tt(tool.name));
+      pill.addEventListener("click", function(){ openTool(tool.id); });
+      row.appendChild(pill);
+    });
+    box.appendChild(row);
+  }
+  section("\u2605 " + t("favorites"), favorites, false);
+  section(t("recents"), recents.slice(0, 6), true);
+}
+
 /* ================= home ================= */
 var activeCat = "all";
 var currentTool = null;
@@ -417,6 +581,8 @@ function renderHome(){
   $("#heroSub").textContent = t("heroSub");
   $("#searchInput").placeholder = t("searchPh");
   $("#privacyNote").textContent = t("privacy");
+  $("#heroStats").innerHTML = "<b>" + TOOLS.length + "</b> " + esc(t("toolsWord")) +
+    " · <b>3</b> " + esc(t("langsWord")) + " · <b>100%</b> " + esc(t("inBrowser"));
   $("#noResults").textContent = t("noResults");
   $("#footerText").textContent = t("footer");
   $("#backBtn").textContent = t("back");
@@ -433,9 +599,11 @@ function renderHome(){
     b.addEventListener("click", function(){ activeCat = c; renderHome(); });
     chips.appendChild(b);
   });
+  renderQuick();
   renderGrid();
 }
 function renderGrid(){
+  renderQuick();
   var q = ($("#searchInput").value || "").toLowerCase().trim();
   var grid = $("#grid"); grid.innerHTML = "";
   var shown = 0;
@@ -445,11 +613,15 @@ function renderGrid(){
                tool.desc.pt + " " + tool.desc.en + " " + tool.desc.es + " " + tool.kw).toLowerCase();
     if(q && hay.indexOf(q) < 0) return;
     shown++;
+    var wrap = document.createElement("div");
+    wrap.className = "card-wrap";
     var card = document.createElement("button");
     card.className = "card"; card.type = "button";
     card.innerHTML = '<span class="glyph">'+esc(tool.glyph)+'</span><h3>'+esc(tt(tool.name))+'</h3><p>'+esc(tt(tool.desc))+'</p>';
     card.addEventListener("click", function(){ openTool(tool.id); });
-    grid.appendChild(card);
+    wrap.appendChild(card);
+    wrap.appendChild(starBtn(tool));
+    grid.appendChild(wrap);
   });
   $("#noResults").style.display = shown ? "none" : "block";
 }
@@ -458,6 +630,8 @@ function openTool(id){
   TOOLS.forEach(function(x){ if(x.id === id) tool = x; });
   if(!tool) return;
   currentTool = tool;
+  pushRecent(tool.id);
+  syncToolStar();
   $("#homeView").style.display = "none";
   $("#toolView").style.display = "block";
   $("#toolGlyph").textContent = tool.glyph;
@@ -472,6 +646,7 @@ function openTool(id){
 }
 function closeTool(){
   currentTool = null;
+  renderHome();
   $("#toolView").style.display = "none";
   $("#homeView").style.display = "block";
   document.title = "BambuDev";
@@ -489,6 +664,7 @@ document.querySelectorAll(".lang-switch button").forEach(function(b){
 });
 $("#searchInput").addEventListener("input", renderGrid);
 $("#backBtn").addEventListener("click", closeTool);
+$("#toolStar").addEventListener("click", function(){ if(currentTool) toggleFav(currentTool.id); });
 $("#brandBtn").addEventListener("click", closeTool);
 
 
@@ -831,10 +1007,14 @@ RENDERERS.regex = function(body){
         ' <span style="color:var(--muted)">@' + mm.index + esc(groups) + "</span></li>";
     }).join("");
     result.innerHTML =
-      '<p style="margin:16px 0 0;font-weight:600">' + matches.length + " " +
-      esc(tt(matches.length === 1 ? L("match","match","coincidencia") : L("matches","matches","coincidencias"))) + "</p>" +
+      '<div class="out-head" style="margin-top:16px"><span style="font-weight:600">' + matches.length + " " +
+      esc(tt(matches.length === 1 ? L("match","match","coincidencia") : L("matches","matches","coincidencias"))) + "</span>" +
+      '<button type="button" class="copy-btn" id="rxCopy">' + esc(tt(L("Copiar matches","Copy matches","Copiar coincidencias"))) + "</button></div>" +
       '<div class="hl-text">' + html + "</div>" +
       '<ol class="match-list">' + list + "</ol>";
+    $("#rxCopy", body).addEventListener("click", function(){
+      copyText(matches.map(function(mm){ return mm[0]; }).join("\n"), this);
+    });
   }
   [pattern, text].forEach(function(el){ el.addEventListener("input", run); });
   ["g","i","m","s"].forEach(function(f){ $("#rxFlag"+f, body).addEventListener("change", run); });
@@ -852,7 +1032,8 @@ RENDERERS.counter = function(body){
   body.innerHTML =
     '<div class="panel"><label class="f-label" for="cntIn">'+esc(tt(L("Texto","Text","Texto")))+'</label>'+
     '<textarea class="ta" id="cntIn" style="min-height:180px" placeholder="…"></textarea>'+
-    '<div class="stat-grid" id="cntStats"></div></div>';
+    '<div class="stat-grid" id="cntStats"></div>'+
+    '<div class="btn-row"><button type="button" class="btn" id="cntCopy">'+esc(tt(L("Copiar resumo","Copy summary","Copiar resumen")))+'</button></div></div>';
   var input = $("#cntIn", body), stats = $("#cntStats", body);
   function stat(value, label){ return '<div class="stat"><b>'+value+'</b><span>'+esc(label)+'</span></div>'; }
   function run(){
@@ -873,6 +1054,17 @@ RENDERERS.counter = function(body){
       stat(readTime, tt(L("tempo de leitura","reading time","tiempo de lectura")));
   }
   input.addEventListener("input", run);
+  $("#cntCopy", body).addEventListener("click", function(){
+    var s2 = input.value;
+    var words2 = (s2.match(/\S+/g) || []).length;
+    var lines2 = s2 === "" ? 0 : s2.split(/\r\n|\r|\n/).length;
+    copyText([
+      tt(L("Caracteres","Characters","Caracteres")) + ": " + s2.length,
+      tt(L("Sem espaços","No spaces","Sin espacios")) + ": " + s2.replace(/\s/g,"").length,
+      tt(L("Palavras","Words","Palabras")) + ": " + words2,
+      tt(L("Linhas","Lines","Líneas")) + ": " + lines2
+    ].join("\n"), this);
+  });
   run();
 };
 
@@ -1079,12 +1271,18 @@ RENDERERS.cron = function(body){
     var runs = cronNextRuns(c, 5);
     result.innerHTML =
       '<p style="font-size:1.15rem;font-weight:600;margin:20px 0 4px;text-align:center">'+esc(explainCron(c))+'</p>'+
+      '<div class="btn-row" style="justify-content:center"><button type="button" class="btn" id="cronCopy">'+esc(tt(L("Copiar explicação e próximas execuções","Copy explanation and next runs","Copiar explicación y próximas ejecuciones")))+'</button></div>'+
       '<p class="f-label" style="margin-top:18px">'+esc(tt(L("Próximas execuções (seu fuso)","Next runs (your timezone)","Próximas ejecuciones (tu zona horaria)")))+'</p>'+
       (runs.length
         ? '<dl class="kv">' + runs.map(function(d, i){
             return '<dt>'+(i+1)+'.</dt><dd><span>'+esc(fmtDate(d))+' ('+esc(relTime(d))+')</span></dd>';
           }).join("") + '</dl>'
         : '<div class="msg warn" style="display:block">'+esc(tt(L("Nenhuma execução nos próximos 2 anos.","No runs in the next 2 years.","Ninguna ejecución en los próximos 2 años.")))+'</div>');
+    $("#cronCopy", body).addEventListener("click", function(){
+      copyText(raw + " — " + explainCron(c) + (runs.length
+        ? "\n" + runs.map(function(d){ return d.toISOString() + " (" + fmtDate(d) + ")"; }).join("\n")
+        : ""), this);
+    });
   }
   input.addEventListener("input", run);
   body.querySelectorAll(".cron-preset").forEach(function(b){
@@ -1459,6 +1657,614 @@ RENDERERS.color = function(body){
   pick.addEventListener("input", function(){ run(true); });
   hexIn.addEventListener("input", function(){ run(false); });
   run(false);
+};
+
+/* ================= new tools ================= */
+RENDERERS.chmod = function(body){
+  var classes = [
+    ["owner", L("Dono","Owner","Propietario")],
+    ["group", L("Grupo","Group","Grupo")],
+    ["other", L("Outros","Others","Otros")]
+  ];
+  var perms = [
+    [4, "r", L("ler","read","leer")],
+    [2, "w", L("escrever","write","escribir")],
+    [1, "x", L("executar","execute","ejecutar")]
+  ];
+  body.innerHTML =
+    '<div class="panel"><div class="two-col">'+
+      '<div><label class="f-label" for="chmodNum">'+esc(tt(L("Numérico (ex.: 755)","Numeric (e.g. 755)","Numérico (ej.: 755)")))+'</label>'+
+      '<input class="in mono" id="chmodNum" inputmode="numeric" spellcheck="false" value="755" maxlength="4" style="font-size:1.15rem;text-align:center"></div>'+
+      '<div><label class="f-label" for="chmodSym">'+esc(tt(L("Simbólico (ex.: rwxr-xr-x)","Symbolic (e.g. rwxr-xr-x)","Simbólico (ej.: rwxr-xr-x)")))+'</label>'+
+      '<input class="in mono" id="chmodSym" spellcheck="false" value="rwxr-xr-x" maxlength="10" style="font-size:1.15rem;text-align:center"></div>'+
+    '</div>'+
+    '<div class="chmod-grid" id="chmodGrid"><span></span>'+
+      perms.map(function(pm){ return '<span class="cg-head">'+pm[1]+' ('+pm[0]+') · '+esc(tt(pm[2]))+'</span>'; }).join("")+
+      classes.map(function(cl, ci){
+        return '<span class="cg-row">'+esc(tt(cl[1]))+'</span>' + perms.map(function(pm){
+          return '<label><input type="checkbox" data-cls="'+ci+'" data-val="'+pm[0]+'"> '+pm[1]+'</label>';
+        }).join("");
+      }).join("")+
+    '</div>'+
+    '<div class="opts">'+
+      '<label class="opt"><input type="checkbox" id="chmodSuid"> setuid (4)</label>'+
+      '<label class="opt"><input type="checkbox" id="chmodSgid"> setgid (2)</label>'+
+      '<label class="opt"><input type="checkbox" id="chmodSticky"> sticky (1)</label>'+
+    '</div>'+
+    '<div class="msg" id="chmodMsg"></div><div id="chmodResult" style="margin-top:16px"></div></div>';
+  var numIn = $("#chmodNum", body), symIn = $("#chmodSym", body),
+      msg = $("#chmodMsg", body), result = $("#chmodResult", body);
+  var boxes = Array.prototype.slice.call(body.querySelectorAll("#chmodGrid input[type=checkbox]"));
+  function symbolic(digits, special){
+    var out = "";
+    digits.forEach(function(d, ci){
+      out += (d & 4) ? "r" : "-";
+      var w = (d & 2) ? "w" : "-";
+      out += w;
+      var x = (d & 1) !== 0;
+      if(ci === 0 && (special & 4)) out += x ? "s" : "S";
+      else if(ci === 1 && (special & 2)) out += x ? "s" : "S";
+      else if(ci === 2 && (special & 1)) out += x ? "t" : "T";
+      else out += x ? "x" : "-";
+    });
+    return out;
+  }
+  function describe(digits){
+    return classes.map(function(cl, ci){
+      var d = digits[ci], parts = [];
+      if(d & 4) parts.push(tt(perms[0][2]));
+      if(d & 2) parts.push(tt(perms[1][2]));
+      if(d & 1) parts.push(tt(perms[2][2]));
+      return tt(cl[1]) + ": " + (parts.length ? parts.join(" + ") : tt(L("sem acesso","no access","sin acceso")));
+    }).join(" · ");
+  }
+  function render(digits, special, source){
+    showMsg(msg, "");
+    boxes.forEach(function(b){
+      b.checked = (digits[parseInt(b.getAttribute("data-cls"),10)] &
+                   parseInt(b.getAttribute("data-val"),10)) !== 0;
+    });
+    $("#chmodSuid", body).checked = (special & 4) !== 0;
+    $("#chmodSgid", body).checked = (special & 2) !== 0;
+    $("#chmodSticky", body).checked = (special & 1) !== 0;
+    var num = (special ? String(special) : "") + digits.join("");
+    var sym = symbolic(digits, special);
+    if(source !== "num") numIn.value = num;
+    if(source !== "sym") symIn.value = sym;
+    var file = tt(L("arquivo","file","archivo"));
+    result.innerHTML = kvRows([
+      [tt(L("Numérico","Numeric","Numérico")), num],
+      [tt(L("Simbólico","Symbolic","Simbólico")), sym],
+      [tt(L("Comando","Command","Comando")), "chmod " + num + " " + file],
+      [tt(L("Significado","Meaning","Significado")), describe(digits)]
+    ]);
+    bindCopyText(result);
+  }
+  function fromBoxes(){
+    var digits = [0,0,0];
+    boxes.forEach(function(b){
+      if(b.checked) digits[parseInt(b.getAttribute("data-cls"),10)] += parseInt(b.getAttribute("data-val"),10);
+    });
+    var special = ($("#chmodSuid", body).checked ? 4 : 0) +
+                  ($("#chmodSgid", body).checked ? 2 : 0) +
+                  ($("#chmodSticky", body).checked ? 1 : 0);
+    render(digits, special, "boxes");
+  }
+  boxes.forEach(function(b){ b.addEventListener("change", fromBoxes); });
+  ["chmodSuid","chmodSgid","chmodSticky"].forEach(function(id){
+    $("#"+id, body).addEventListener("change", fromBoxes);
+  });
+  numIn.addEventListener("input", function(){
+    var raw = numIn.value.trim();
+    if(!/^[0-7]{3,4}$/.test(raw)){
+      showMsg(msg, tt(L("Use 3 ou 4 dígitos de 0 a 7 (ex.: 644, 755, 4755).",
+                        "Use 3 or 4 digits from 0 to 7 (e.g. 644, 755, 4755).",
+                        "Usa 3 o 4 dígitos del 0 al 7 (ej.: 644, 755, 4755).")));
+      return;
+    }
+    var ds = raw.split("").map(Number);
+    if(ds.length === 4) render(ds.slice(1), ds[0], "num");
+    else render(ds, 0, "num");
+  });
+  symIn.addEventListener("input", function(){
+    var raw = symIn.value.trim();
+    if(raw.length === 10 && "-dlbcps".indexOf(raw[0]) >= 0) raw = raw.slice(1);
+    if(!/^[r-][w-][xSs-][r-][w-][xSs-][r-][w-][xTt-]$/.test(raw)){
+      showMsg(msg, tt(L("Simbólico esperado: rwxr-xr-x (9 caracteres, com - onde não há permissão).",
+                        "Expected symbolic form: rwxr-xr-x (9 characters, - where permission is absent).",
+                        "Forma simbólica esperada: rwxr-xr-x (9 caracteres, - donde no hay permiso).")));
+      return;
+    }
+    var digits = [0,0,0], special = 0;
+    for(var ci=0; ci<3; ci++){
+      var g = raw.slice(ci*3, ci*3+3);
+      if(g[0] === "r") digits[ci] += 4;
+      if(g[1] === "w") digits[ci] += 2;
+      if("xst".indexOf(g[2]) >= 0) digits[ci] += 1;
+      if((g[2] === "s" || g[2] === "S") && ci === 0) special += 4;
+      if((g[2] === "s" || g[2] === "S") && ci === 1) special += 2;
+      if(g[2] === "t" || g[2] === "T") special += 1;
+    }
+    render(digits, special, "sym");
+  });
+  render([7,5,5], 0, "init");
+};
+
+var HTTP_CODES = [
+  [100,"Continue",L("O servidor recebeu o início e o cliente pode continuar enviando.","Server received the start; client may continue sending.","El servidor recibió el inicio; el cliente puede seguir enviando.")],
+  [101,"Switching Protocols",L("O servidor aceita trocar de protocolo (ex.: para WebSocket).","Server agrees to switch protocols (e.g. to WebSocket).","El servidor acepta cambiar de protocolo (ej.: a WebSocket).")],
+  [102,"Processing",L("O servidor ainda está processando a requisição (WebDAV).","Server is still processing the request (WebDAV).","El servidor aún procesa la solicitud (WebDAV).")],
+  [103,"Early Hints",L("Dicas antecipadas para o navegador pré-carregar recursos.","Early hints so the browser can preload resources.","Indicaciones anticipadas para precargar recursos.")],
+  [200,"OK",L("Sucesso: a requisição foi atendida.","Success: the request succeeded.","Éxito: la solicitud se completó.")],
+  [201,"Created",L("Recurso criado com sucesso.","Resource created successfully.","Recurso creado correctamente.")],
+  [202,"Accepted",L("Aceito para processamento assíncrono, ainda não concluído.","Accepted for async processing, not finished yet.","Aceptado para proceso asíncrono, aún no termina.")],
+  [203,"Non-Authoritative Information",L("Resposta de um proxy que modificou o conteúdo original.","A proxy modified the origin response.","Un proxy modificó la respuesta original.")],
+  [204,"No Content",L("Sucesso, sem corpo de resposta (comum em DELETE).","Success with no response body (common for DELETE).","Éxito sin cuerpo de respuesta (común en DELETE).")],
+  [205,"Reset Content",L("Sucesso; o cliente deve resetar a visualização/formulário.","Success; client should reset the view/form.","Éxito; el cliente debe reiniciar la vista/formulario.")],
+  [206,"Partial Content",L("Parte do recurso entregue (download retomável, streaming).","Part of the resource delivered (range/streaming).","Parte del recurso entregada (rango/streaming).")],
+  [207,"Multi-Status",L("Vários status numa resposta só (WebDAV).","Multiple statuses in one response (WebDAV).","Varios estados en una respuesta (WebDAV).")],
+  [208,"Already Reported",L("Membros já listados antes (WebDAV).","Members already reported earlier (WebDAV).","Miembros ya reportados antes (WebDAV).")],
+  [226,"IM Used",L("Resposta é resultado de manipulações de instância.","Response results from instance manipulations.","La respuesta resulta de manipulaciones de instancia.")],
+  [300,"Multiple Choices",L("Há várias opções de recurso para escolher.","Multiple resource options to choose from.","Hay varias opciones de recurso para elegir.")],
+  [301,"Moved Permanently",L("O recurso mudou de endereço para sempre; atualize o link.","Resource moved permanently; update the link.","El recurso se movió para siempre; actualiza el enlace.")],
+  [302,"Found",L("Redirecionamento temporário para outra URL.","Temporary redirect to another URL.","Redirección temporal a otra URL.")],
+  [303,"See Other",L("Veja o resultado em outra URL, sempre com GET.","See the result at another URL, always with GET.","Mira el resultado en otra URL, siempre con GET.")],
+  [304,"Not Modified",L("Nada mudou desde o cache; use a cópia local.","Nothing changed since cache; use the local copy.","Nada cambió desde la caché; usa la copia local.")],
+  [305,"Use Proxy",L("Obsoleto: indicava usar um proxy.","Deprecated: indicated using a proxy.","Obsoleto: indicaba usar un proxy.")],
+  [307,"Temporary Redirect",L("Redirecionamento temporário mantendo método e corpo.","Temporary redirect keeping method and body.","Redirección temporal manteniendo método y cuerpo.")],
+  [308,"Permanent Redirect",L("Redirecionamento permanente mantendo método e corpo.","Permanent redirect keeping method and body.","Redirección permanente manteniendo método y cuerpo.")],
+  [400,"Bad Request",L("Requisição malformada ou inválida.","Malformed or invalid request.","Solicitud mal formada o no válida.")],
+  [401,"Unauthorized",L("Falta autenticação válida (login/token).","Valid authentication is missing (login/token).","Falta autenticación válida (login/token).")],
+  [402,"Payment Required",L("Reservado para pagamento; usado por algumas APIs.","Reserved for payment; used by some APIs.","Reservado para pago; lo usan algunas APIs.")],
+  [403,"Forbidden",L("Autenticado ou não, o acesso é proibido.","Access is forbidden, authenticated or not.","Acceso prohibido, autenticado o no.")],
+  [404,"Not Found",L("O recurso não existe nesse endereço.","The resource does not exist at this address.","El recurso no existe en esa dirección.")],
+  [405,"Method Not Allowed",L("Método HTTP não permitido nesse recurso (ex.: POST em rota GET).","HTTP method not allowed on this resource.","Método HTTP no permitido en este recurso.")],
+  [406,"Not Acceptable",L("O servidor não gera o formato pedido no Accept.","Server cannot produce the format asked in Accept.","El servidor no genera el formato pedido en Accept.")],
+  [407,"Proxy Authentication Required",L("É preciso autenticar no proxy antes.","Authenticate with the proxy first.","Hay que autenticarse en el proxy primero.")],
+  [408,"Request Timeout",L("O cliente demorou demais para enviar a requisição.","Client took too long to send the request.","El cliente tardó demasiado en enviar la solicitud.")],
+  [409,"Conflict",L("Conflito com o estado atual do recurso (ex.: versão desatualizada).","Conflict with current resource state (e.g. stale version).","Conflicto con el estado actual del recurso.")],
+  [410,"Gone",L("O recurso existiu, mas foi removido de vez.","Resource existed but is permanently gone.","El recurso existió, pero se eliminó para siempre.")],
+  [411,"Length Required",L("Faltou o cabeçalho Content-Length.","Content-Length header is required.","Falta el encabezado Content-Length.")],
+  [412,"Precondition Failed",L("Uma condição do cabeçalho (If-Match etc.) falhou.","A header precondition (If-Match etc.) failed.","Una condición del encabezado (If-Match) falló.")],
+  [413,"Content Too Large",L("O corpo enviado é maior do que o servidor aceita.","Request body is larger than the server accepts.","El cuerpo enviado es mayor de lo que acepta el servidor.")],
+  [414,"URI Too Long",L("A URL é longa demais para o servidor.","The URL is too long for the server.","La URL es demasiado larga para el servidor.")],
+  [415,"Unsupported Media Type",L("Formato do corpo não suportado (ex.: XML onde só aceita JSON).","Body format not supported (e.g. XML where only JSON works).","Formato del cuerpo no soportado (ej.: XML donde solo va JSON).")],
+  [416,"Range Not Satisfiable",L("A faixa de bytes pedida não existe no recurso.","Requested byte range does not exist.","El rango de bytes pedido no existe.")],
+  [417,"Expectation Failed",L("O servidor não atende ao cabeçalho Expect.","Server cannot meet the Expect header.","El servidor no cumple el encabezado Expect.")],
+  [418,"I'm a teapot",L("Brincadeira histórica: sou um bule, não faço café.","Historic joke: I'm a teapot, I don't brew coffee.","Broma histórica: soy una tetera, no hago café.")],
+  [421,"Misdirected Request",L("A requisição caiu no servidor errado.","Request was sent to the wrong server.","La solicitud llegó al servidor equivocado.")],
+  [422,"Unprocessable Content",L("Sintaxe ok, mas os dados não fazem sentido (validação).","Syntax ok, but data fails validation.","Sintaxis bien, pero los datos no validan.")],
+  [423,"Locked",L("O recurso está bloqueado (WebDAV).","The resource is locked (WebDAV).","El recurso está bloqueado (WebDAV).")],
+  [424,"Failed Dependency",L("Falhou porque outra requisição dependente falhou.","Failed because a dependent request failed.","Falló porque otra solicitud dependiente falló.")],
+  [425,"Too Early",L("Cedo demais: risco de replay, tente de novo.","Too early: replay risk, retry later.","Demasiado pronto: riesgo de replay, reintenta.")],
+  [426,"Upgrade Required",L("É preciso trocar de protocolo (ex.: usar TLS).","Protocol upgrade required (e.g. use TLS).","Hay que cambiar de protocolo (ej.: usar TLS).")],
+  [428,"Precondition Required",L("O servidor exige requisição condicional (If-Match).","Server requires a conditional request (If-Match).","El servidor exige solicitud condicional (If-Match).")],
+  [429,"Too Many Requests",L("Rate limit: requisições demais, espere e tente de novo.","Rate limit hit: slow down and retry later.","Rate limit: demasiadas solicitudes, espera y reintenta.")],
+  [431,"Request Header Fields Too Large",L("Cabeçalhos grandes demais para o servidor.","Headers too large for the server.","Encabezados demasiado grandes para el servidor.")],
+  [451,"Unavailable For Legal Reasons",L("Bloqueado por motivos legais.","Blocked for legal reasons.","Bloqueado por motivos legales.")],
+  [500,"Internal Server Error",L("Erro genérico no servidor; veja os logs da aplicação.","Generic server error; check the application logs.","Error genérico del servidor; revisa los logs.")],
+  [501,"Not Implemented",L("O servidor não implementa esse método/função.","Server does not implement this method/feature.","El servidor no implementa ese método/función.")],
+  [502,"Bad Gateway",L("O proxy/gateway recebeu resposta inválida do upstream.","Gateway got an invalid response from upstream.","El gateway recibió respuesta no válida del upstream.")],
+  [503,"Service Unavailable",L("Serviço indisponível: sobrecarga, manutenção ou deploy.","Service unavailable: overload, maintenance or deploy.","Servicio no disponible: sobrecarga, mantenimiento o deploy.")],
+  [504,"Gateway Timeout",L("O upstream demorou demais para responder ao gateway.","Upstream took too long to answer the gateway.","El upstream tardó demasiado en responder al gateway.")],
+  [505,"HTTP Version Not Supported",L("Versão do HTTP não suportada pelo servidor.","HTTP version not supported by the server.","Versión HTTP no soportada por el servidor.")],
+  [506,"Variant Also Negotiates",L("Erro de configuração de negociação de conteúdo.","Content negotiation configuration error.","Error de configuración de negociación de contenido.")],
+  [507,"Insufficient Storage",L("Sem espaço no servidor para concluir (WebDAV).","Not enough server storage (WebDAV).","Sin espacio en el servidor (WebDAV).")],
+  [508,"Loop Detected",L("Loop infinito detectado (WebDAV).","Infinite loop detected (WebDAV).","Bucle infinito detectado (WebDAV).")],
+  [510,"Not Extended",L("Faltam extensões exigidas pela requisição.","Required request extensions are missing.","Faltan extensiones exigidas por la solicitud.")],
+  [511,"Network Authentication Required",L("É preciso autenticar na rede (portal cativo de Wi-Fi).","Authenticate to the network first (Wi-Fi captive portal).","Hay que autenticarse en la red (portal cautivo Wi-Fi).")],
+];
+
+RENDERERS.http = function(body){
+  var classes = [
+    ["all", L("Todos","All","Todos")],
+    ["1", L("1xx Informação","1xx Informational","1xx Información")],
+    ["2", L("2xx Sucesso","2xx Success","2xx Éxito")],
+    ["3", L("3xx Redirecionamento","3xx Redirection","3xx Redirección")],
+    ["4", L("4xx Erro do cliente","4xx Client error","4xx Error del cliente")],
+    ["5", L("5xx Erro do servidor","5xx Server error","5xx Error del servidor")]
+  ];
+  body.innerHTML =
+    '<div class="panel"><label class="f-label" for="httpSearch">'+esc(tt(L("Buscar código ou significado","Search code or meaning","Buscar código o significado")))+'</label>'+
+    '<input class="in mono" id="httpSearch" spellcheck="false" placeholder="404, timeout, cache…">'+
+    '<div class="chips" id="httpChips" style="justify-content:flex-start;margin:16px 0 0"></div>'+
+    '<div class="http-list" id="httpList"></div>'+
+    '<p class="no-results" id="httpNone" style="padding:26px 0 6px">'+esc(tt(L("Nenhum código encontrado.","No codes found.","Ningún código encontrado.")))+'</p></div>';
+  var search = $("#httpSearch", body), list = $("#httpList", body),
+      chipsBox = $("#httpChips", body), none = $("#httpNone", body);
+  var active = "all";
+  classes.forEach(function(cl){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = tt(cl[1]);
+    b.setAttribute("aria-pressed", cl[0] === active ? "true" : "false");
+    b.addEventListener("click", function(){
+      active = cl[0];
+      chipsBox.querySelectorAll(".chip").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      run();
+    });
+    chipsBox.appendChild(b);
+  });
+  function run(){
+    var q = search.value.toLowerCase().trim();
+    list.innerHTML = "";
+    var shown = 0;
+    HTTP_CODES.forEach(function(row){
+      var code = row[0], name = row[1], desc = row[2];
+      if(active !== "all" && String(code)[0] !== active) return;
+      var hay = (code + " " + name + " " + desc.pt + " " + desc.en + " " + desc.es).toLowerCase();
+      if(q && hay.indexOf(q) < 0) return;
+      shown++;
+      var div = document.createElement("div");
+      div.className = "http-row";
+      div.innerHTML = '<span class="http-code c'+String(code)[0]+'">'+code+'</span>'+
+        '<div><h3>'+esc(name)+'</h3><p>'+esc(tt(desc))+'</p></div>'+
+        '<button type="button" class="copy-btn">'+esc(t("copy"))+'</button>';
+      div.querySelector(".copy-btn").addEventListener("click", function(){
+        copyText(code + " " + name + " — " + tt(desc), this);
+      });
+      list.appendChild(div);
+    });
+    none.style.display = shown ? "none" : "block";
+  }
+  search.addEventListener("input", run);
+  run();
+};
+
+RENDERERS.diff = function(body){
+  body.innerHTML =
+    '<div class="panel"><div class="two-col">'+
+      '<div><label class="f-label" for="diffA">'+esc(tt(L("Texto original (A)","Original text (A)","Texto original (A)")))+'</label>'+
+      '<textarea class="ta" id="diffA" spellcheck="false" style="min-height:170px"></textarea></div>'+
+      '<div><label class="f-label" for="diffB">'+esc(tt(L("Texto novo (B)","New text (B)","Texto nuevo (B)")))+'</label>'+
+      '<textarea class="ta" id="diffB" spellcheck="false" style="min-height:170px"></textarea></div>'+
+    '</div>'+
+    '<div class="opts">'+
+      '<label class="opt"><input type="checkbox" id="diffWs"> '+esc(tt(L("Ignorar espaços","Ignore whitespace","Ignorar espacios")))+'</label>'+
+      '<label class="opt"><input type="checkbox" id="diffCase"> '+esc(tt(L("Ignorar maiúsculas","Ignore case","Ignorar mayúsculas")))+'</label>'+
+    '</div>'+
+    '<div class="btn-row">'+
+      '<button type="button" class="btn" id="diffSwap">'+esc(tt(L("⇄ Trocar A e B","⇄ Swap A and B","⇄ Intercambiar A y B")))+'</button>'+
+      '<button type="button" class="btn" id="diffExample">'+esc(t("example"))+'</button>'+
+      '<button type="button" class="btn" id="diffClear">'+esc(t("clear"))+'</button>'+
+      '<button type="button" class="btn primary" id="diffCopy">'+esc(tt(L("Copiar diff","Copy diff","Copiar diff")))+'</button>'+
+    '</div><div class="msg" id="diffMsg"></div><div id="diffResult"></div></div>';
+  var aIn = $("#diffA", body), bIn = $("#diffB", body),
+      msg = $("#diffMsg", body), result = $("#diffResult", body);
+  var lastDiff = "";
+  function norm(line){
+    var s = line;
+    if($("#diffWs", body).checked) s = s.replace(/\s+/g, " ").trim();
+    if($("#diffCase", body).checked) s = s.toLowerCase();
+    return s;
+  }
+  function run(){
+    showMsg(msg, ""); result.innerHTML = ""; lastDiff = "";
+    if(!aIn.value && !bIn.value) return;
+    var a = aIn.value === "" ? [] : aIn.value.split(/\r\n|\r|\n/);
+    var b = bIn.value === "" ? [] : bIn.value.split(/\r\n|\r|\n/);
+    if(a.length > 1500 || b.length > 1500){
+      showMsg(msg, tt(L("Texto grande demais para comparar aqui (máx. 1500 linhas por lado).",
+                        "Text too large to compare here (max 1500 lines per side).",
+                        "Texto demasiado grande para comparar aquí (máx. 1500 líneas por lado).")));
+      return;
+    }
+    var na = a.map(norm), nb = b.map(norm);
+    var m = a.length, n = b.length, dp = [], i, j;
+    for(i=0;i<=m;i++){ dp.push(new Array(n+1).fill(0)); }
+    for(i=m-1;i>=0;i--) for(j=n-1;j>=0;j--)
+      dp[i][j] = na[i] === nb[j] ? dp[i+1][j+1] + 1 : Math.max(dp[i+1][j], dp[i][j+1]);
+    var lines = [], added = 0, removed = 0, same = 0;
+    i = 0; j = 0;
+    while(i < m && j < n){
+      if(na[i] === nb[j]){ lines.push([" ", a[i]]); same++; i++; j++; }
+      else if(dp[i+1][j] >= dp[i][j+1]){ lines.push(["-", a[i]]); removed++; i++; }
+      else { lines.push(["+", b[j]]); added++; j++; }
+    }
+    while(i < m){ lines.push(["-", a[i]]); removed++; i++; }
+    while(j < n){ lines.push(["+", b[j]]); added++; j++; }
+    lastDiff = lines.map(function(l){ return l[0] + " " + l[1]; }).join("\n");
+    if(!added && !removed){
+      showMsg(msg, tt(L("Os textos são idênticos ✓","The texts are identical ✓","Los textos son idénticos ✓")), "ok");
+    }
+    result.innerHTML =
+      '<div class="diff-stats">'+
+        '<span style="color:var(--ok)">+'+added+' '+esc(tt(L("adicionadas","added","añadidas")))+'</span>'+
+        '<span style="color:#d64545">−'+removed+' '+esc(tt(L("removidas","removed","eliminadas")))+'</span>'+
+        '<span style="color:var(--muted)">'+same+' '+esc(tt(L("iguais","unchanged","iguales")))+'</span>'+
+      '</div>'+
+      '<div class="diff-out">' + lines.map(function(l){
+        var cls = l[0] === "+" ? "add" : l[0] === "-" ? "del" : "";
+        return '<div class="diff-line '+cls+'"><span class="sign">'+l[0]+'</span>'+esc(l[1] || " ")+'</div>';
+      }).join("") + '</div>';
+  }
+  [aIn, bIn].forEach(function(el){ el.addEventListener("input", run); });
+  ["diffWs","diffCase"].forEach(function(id){ $("#"+id, body).addEventListener("change", run); });
+  $("#diffSwap", body).addEventListener("click", function(){
+    var tmp = aIn.value; aIn.value = bIn.value; bIn.value = tmp; run();
+  });
+  $("#diffClear", body).addEventListener("click", function(){ aIn.value=""; bIn.value=""; run(); });
+  $("#diffCopy", body).addEventListener("click", function(){ if(lastDiff) copyText(lastDiff, this); });
+  $("#diffExample", body).addEventListener("click", function(){
+    aIn.value = "replicas: 2\nimage: api:1.0\nresources:\n  cpu: 250m\n  memory: 256Mi";
+    bIn.value = "replicas: 3\nimage: api:1.1\nresources:\n  cpu: 500m\n  memory: 256Mi\nautoscaling: true";
+    run();
+  });
+};
+
+RENDERERS.case = function(body){
+  body.innerHTML =
+    '<div class="panel"><label class="f-label" for="caseIn">'+esc(tt(L("Texto","Text","Texto")))+'</label>'+
+    '<textarea class="ta" id="caseIn" spellcheck="false" style="min-height:110px" placeholder="meu texto de exemplo"></textarea>'+
+    '<div class="btn-row"><button type="button" class="btn" id="caseExample">'+esc(t("example"))+'</button>'+
+    '<button type="button" class="btn" id="caseClear">'+esc(t("clear"))+'</button></div>'+
+    '<div id="caseResult" style="margin-top:16px"></div></div>';
+  var input = $("#caseIn", body), result = $("#caseResult", body);
+  function words(s){
+    return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .split(/[^A-Za-z0-9]+/).filter(function(w){ return w.length; })
+      .map(function(w){ return w.toLowerCase(); });
+  }
+  function cap(w){ return w.charAt(0).toUpperCase() + w.slice(1); }
+  function run(){
+    var s = input.value;
+    if(!s.trim()){ result.innerHTML = ""; return; }
+    var ws = words(s);
+    var title = s.toLowerCase().replace(/(^|[\s\-_/])(\p{L})/gu, function(m0, p1, p2){
+      return p1 + p2.toUpperCase();
+    });
+    var sentence = s.toLowerCase().replace(/(^\s*\p{L}|[.!?]\s+\p{L})/gu, function(m0){
+      return m0.toUpperCase();
+    });
+    result.innerHTML = kvRows([
+      [tt(L("MAIÚSCULAS","UPPERCASE","MAYÚSCULAS")), s.toUpperCase()],
+      [tt(L("minúsculas","lowercase","minúsculas")), s.toLowerCase()],
+      ["Title Case", title],
+      [tt(L("Frase capitalizada","Sentence case","Frase capitalizada")), sentence],
+      ["camelCase", ws.map(function(w,i){ return i === 0 ? w : cap(w); }).join("")],
+      ["PascalCase", ws.map(cap).join("")],
+      ["snake_case", ws.join("_")],
+      ["CONSTANT_CASE", ws.join("_").toUpperCase()],
+      ["kebab-case", ws.join("-")],
+      ["dot.case", ws.join(".")],
+      ["path/case", ws.join("/")]
+    ]);
+    bindCopyText(result);
+  }
+  input.addEventListener("input", run);
+  $("#caseClear", body).addEventListener("click", function(){ input.value=""; run(); });
+  $("#caseExample", body).addEventListener("click", function(){
+    input.value = tt(L("configuração do servidor de produção","production server configuration","configuración del servidor de producción"));
+    run();
+  });
+};
+
+function csvEscape(v, delim){
+  var s = v === null || v === undefined ? "" : String(v);
+  if(s.indexOf(delim) >= 0 || /["\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function parseCsv(text, delim){
+  var rows = [], row = [], cur = "", inQuotes = false, i, c;
+  for(i=0;i<text.length;i++){
+    c = text[i];
+    if(inQuotes){
+      if(c === '"'){
+        if(text[i+1] === '"'){ cur += '"'; i++; }
+        else inQuotes = false;
+      } else cur += c;
+    } else if(c === '"'){ inQuotes = true; }
+    else if(c === delim){ row.push(cur); cur = ""; }
+    else if(c === "\n" || c === "\r"){
+      if(c === "\r" && text[i+1] === "\n") i++;
+      row.push(cur); cur = "";
+      rows.push(row); row = [];
+    } else cur += c;
+  }
+  if(cur !== "" || row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(function(r){ return !(r.length === 1 && r[0] === ""); });
+}
+function csvCellValue(s){
+  if(s === "") return null;
+  if(/^(true|false)$/i.test(s)) return /^true$/i.test(s);
+  if(/^-?\d+$/.test(s)) return parseInt(s, 10);
+  if(/^-?\d*\.\d+([eE][+-]?\d+)?$/.test(s)) return parseFloat(s);
+  return s;
+}
+RENDERERS.jsoncsv = function(body){
+  body.innerHTML =
+    '<div class="panel"><div class="two-col">'+
+      '<div><label class="f-label" for="jcLeft" id="jcLeftLabel">JSON</label>'+
+      '<textarea class="ta" id="jcLeft" spellcheck="false" style="min-height:260px"></textarea></div>'+
+      '<div><div class="out-head"><span class="f-label" id="jcRightLabel">CSV</span>'+
+      '<button type="button" class="copy-btn" data-copy="jcRight">'+esc(t("copy"))+'</button></div>'+
+      '<pre class="out" id="jcRight" style="min-height:260px;max-height:none"></pre></div>'+
+    '</div>'+
+    '<div class="opts"><label class="opt">'+esc(tt(L("Delimitador","Delimiter","Delimitador")))+
+      ' <select class="in" id="jcDelim" style="width:auto;padding:7px 10px">'+
+      '<option value=",">, ('+esc(tt(L("vírgula","comma","coma")))+')</option>'+
+      '<option value=";">; ('+esc(tt(L("ponto e vírgula","semicolon","punto y coma")))+')</option>'+
+      '<option value="tab">Tab</option></select></label></div>'+
+    '<div class="btn-row">'+
+      '<button type="button" class="btn primary" id="jcSwap">'+esc(tt(L("⇄ Inverter direção","⇄ Swap direction","⇄ Invertir dirección")))+'</button>'+
+      '<button type="button" class="btn" id="jcDownload">'+esc(tt(L("Baixar resultado","Download result","Descargar resultado")))+'</button>'+
+      '<button type="button" class="btn" id="jcExample">'+esc(t("example"))+'</button>'+
+      '<button type="button" class="btn" id="jcClear">'+esc(t("clear"))+'</button>'+
+    '</div><div class="msg" id="jcMsg"></div></div>';
+  var left = $("#jcLeft", body), right = $("#jcRight", body), msg = $("#jcMsg", body),
+      delimSel = $("#jcDelim", body);
+  var dir = "json2csv";
+  function delim(){ return delimSel.value === "tab" ? "\t" : delimSel.value; }
+  function jsonToCsv(raw){
+    var data = JSON.parse(raw);
+    if(!Array.isArray(data))
+      throw new Error(tt(L("esperado uma lista JSON de objetos, ex.: [{\"nome\":\"Ana\"}]",
+                           "expected a JSON array of objects, e.g. [{\"name\":\"Ana\"}]",
+                           "se esperaba una lista JSON de objetos, ej.: [{\"nombre\":\"Ana\"}]")));
+    if(!data.length) return "";
+    var headers = [];
+    data.forEach(function(item){
+      if(item !== null && typeof item === "object" && !Array.isArray(item)){
+        Object.keys(item).forEach(function(k){ if(headers.indexOf(k) < 0) headers.push(k); });
+      }
+    });
+    if(!headers.length){
+      return data.map(function(v){ return csvEscape(v, delim()); }).join("\n");
+    }
+    var lines = [headers.map(function(h){ return csvEscape(h, delim()); }).join(delim())];
+    data.forEach(function(item){
+      lines.push(headers.map(function(h){
+        var v = item !== null && typeof item === "object" ? item[h] : undefined;
+        if(v !== null && typeof v === "object") v = JSON.stringify(v);
+        return csvEscape(v, delim());
+      }).join(delim()));
+    });
+    return lines.join("\n");
+  }
+  function csvToJson(raw){
+    var d = delim();
+    if(raw.indexOf(d) < 0){
+      var candidates = [",", ";", "\t"];
+      for(var i=0;i<candidates.length;i++)
+        if(raw.indexOf(candidates[i]) >= 0){ d = candidates[i]; break; }
+    }
+    var rows = parseCsv(raw, d);
+    if(!rows.length) return "[]";
+    var headers = rows[0].map(function(h){ return h.trim(); });
+    var out = rows.slice(1).map(function(r){
+      var obj = {};
+      headers.forEach(function(h, i){ obj[h] = csvCellValue((r[i] === undefined ? "" : r[i]).trim()); });
+      return obj;
+    });
+    return JSON.stringify(out, null, 2);
+  }
+  function convert(){
+    showMsg(msg, "");
+    var raw = left.value.trim();
+    if(!raw){ right.textContent = ""; return; }
+    try{
+      right.textContent = dir === "json2csv" ? jsonToCsv(raw) : csvToJson(raw);
+    }catch(e){
+      right.textContent = "";
+      showMsg(msg, (dir === "json2csv"
+        ? tt(L("JSON inválido: ","Invalid JSON: ","JSON no válido: "))
+        : tt(L("CSV inválido: ","Invalid CSV: ","CSV no válido: "))) + e.message);
+    }
+  }
+  $("#jcSwap", body).addEventListener("click", function(){
+    dir = dir === "json2csv" ? "csv2json" : "json2csv";
+    $("#jcLeftLabel", body).textContent = dir === "json2csv" ? "JSON" : "CSV";
+    $("#jcRightLabel", body).textContent = dir === "json2csv" ? "CSV" : "JSON";
+    if(right.textContent) left.value = right.textContent;
+    convert();
+  });
+  $("#jcDownload", body).addEventListener("click", function(){
+    if(!right.textContent) return;
+    var ext = dir === "json2csv" ? "csv" : "json";
+    var blob = new Blob([right.textContent], {type: "text/plain;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "bambudev." + ext;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  });
+  $("#jcExample", body).addEventListener("click", function(){
+    left.value = dir === "json2csv"
+      ? '[\n  {"nome": "Ana", "cargo": "SRE", "ativo": true},\n  {"nome": "Bruno", "cargo": "DevOps", "ativo": false}\n]'
+      : 'nome,cargo,ativo\nAna,SRE,true\nBruno,DevOps,false';
+    convert();
+  });
+  $("#jcClear", body).addEventListener("click", function(){ left.value=""; right.textContent=""; showMsg(msg,""); });
+  left.addEventListener("input", convert);
+  delimSel.addEventListener("change", convert);
+};
+
+RENDERERS.token = function(body){
+  var alphabets = [
+    ["alnum", L("Letras e números","Letters and numbers","Letras y números"),
+     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"],
+    ["hex", L("Hexadecimal","Hexadecimal","Hexadecimal"), "0123456789abcdef"],
+    ["base64url", L("Base64 URL-safe","Base64 URL-safe","Base64 URL-safe"),
+     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"],
+    ["letters", L("Só letras","Letters only","Solo letras"),
+     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"],
+    ["digits", L("Só números","Digits only","Solo números"), "0123456789"],
+    ["custom", L("Personalizado","Custom","Personalizado"), ""]
+  ];
+  body.innerHTML =
+    '<div class="panel">'+
+    '<label class="f-label" for="tokLen">'+esc(tt(L("Tamanho","Length","Longitud")))+
+    ': <span class="mono" id="tokLenVal">32</span></label>'+
+    '<input type="range" id="tokLen" min="4" max="256" value="32" style="width:100%">'+
+    '<div class="two-col" style="margin-top:14px">'+
+      '<div><label class="f-label" for="tokAlpha">'+esc(tt(L("Alfabeto","Alphabet","Alfabeto")))+'</label>'+
+      '<select class="in" id="tokAlpha">'+
+        alphabets.map(function(a){ return '<option value="'+a[0]+'">'+esc(tt(a[1]))+'</option>'; }).join("")+
+      '</select></div>'+
+      '<div><label class="f-label" for="tokQty">'+esc(tt(L("Quantidade","Quantity","Cantidad")))+'</label>'+
+      '<input class="in mono" id="tokQty" type="number" min="1" max="50" value="3"></div>'+
+    '</div>'+
+    '<div id="tokCustomWrap" style="display:none;margin-top:14px">'+
+      '<label class="f-label" for="tokCustom">'+esc(tt(L("Caracteres permitidos","Allowed characters","Caracteres permitidos")))+'</label>'+
+      '<input class="in mono" id="tokCustom" spellcheck="false" value="ABCDEF0123456789!@#">'+
+    '</div>'+
+    '<div class="btn-row"><button type="button" class="btn primary" id="tokGen">'+esc(t("generate"))+'</button></div>'+
+    '<p id="tokInfo" style="color:var(--muted);font-size:.9rem;margin:12px 0 0"></p>'+
+    outBlock(tt(L("Tokens","Tokens","Tokens")), "tokOut") +
+    '<div class="msg warn" style="display:block">'+esc(tt(L(
+      "Gerado no seu aparelho com aleatoriedade criptográfica (crypto.getRandomValues).",
+      "Generated on your device with cryptographic randomness (crypto.getRandomValues).",
+      "Generado en tu dispositivo con aleatoriedad criptográfica (crypto.getRandomValues).")))+'</div>'+
+    '</div>';
+  var out = $("#tokOut", body), info = $("#tokInfo", body);
+  function alphabet(){
+    var sel = $("#tokAlpha", body).value;
+    if(sel === "custom"){
+      var seen = {}, chars = "";
+      $("#tokCustom", body).value.split("").forEach(function(c){
+        if(!seen[c]){ seen[c] = true; chars += c; }
+      });
+      return chars;
+    }
+    var found = "";
+    alphabets.forEach(function(a){ if(a[0] === sel) found = a[2]; });
+    return found;
+  }
+  function run(){
+    var len = parseInt($("#tokLen", body).value, 10);
+    $("#tokLenVal", body).textContent = len;
+    $("#tokCustomWrap", body).style.display =
+      $("#tokAlpha", body).value === "custom" ? "block" : "none";
+    var alpha = alphabet();
+    if(alpha.length < 2){
+      out.textContent = "";
+      info.textContent = tt(L("Informe pelo menos 2 caracteres diferentes.",
+                              "Provide at least 2 different characters.",
+                              "Indica al menos 2 caracteres diferentes."));
+      return;
+    }
+    var qty = Math.max(1, Math.min(50, parseInt($("#tokQty", body).value, 10) || 1));
+    var limit = Math.floor(256 / alpha.length) * alpha.length;
+    var tokens = [];
+    for(var t2=0; t2<qty; t2++){
+      var token = "";
+      while(token.length < len){
+        var buf = new Uint8Array(len);
+        crypto.getRandomValues(buf);
+        for(var i=0;i<buf.length && token.length < len;i++)
+          if(buf[i] < limit) token += alpha[buf[i] % alpha.length];
+      }
+      tokens.push(token);
+    }
+    out.textContent = tokens.join("\n");
+    info.textContent = "~" + Math.round(len * Math.log2(alpha.length)) + " bits · " +
+      alpha.length + " " + tt(L("caracteres possíveis","possible characters","caracteres posibles"));
+  }
+  ["tokLen","tokAlpha","tokQty","tokCustom"].forEach(function(id){
+    $("#"+id, body).addEventListener("input", run);
+  });
+  $("#tokGen", body).addEventListener("click", run);
+  run();
 };
 
 /* ================= init ================= */
