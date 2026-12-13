@@ -1,0 +1,1472 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="BambuDev — free developer and SRE tools that run entirely in your browser: JSON, YAML, JWT, cron, subnet calculator, Base64, UUID, password generator and more.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='13' y='2' width='6' height='28' rx='3' fill='%2322a35a'/%3E%3Crect x='13' y='10' width='6' height='2.4' fill='%230e5c30'/%3E%3Crect x='13' y='20' width='6' height='2.4' fill='%230e5c30'/%3E%3C/svg%3E">
+<title>BambuDev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eef2ee; --surface:#ffffff; --surface2:#e6ede6; --ink:#14201a; --muted:#5a6d61;
+  --line:#d5dfd5; --accent:#178a4c; --accent-ink:#ffffff; --accent-soft:#dcf2e3;
+  --code-bg:#101a14; --code-ink:#c9f2d8; --warn-bg:#fdf3d7; --warn-ink:#7a5b00; --warn-line:#ecd27a;
+  --err-bg:#fde8e8; --err-ink:#9b1c1c; --err-line:#f3b8b8;
+  --ok:#178a4c; --shadow:0 1px 2px rgba(16,40,26,.06),0 8px 24px rgba(16,40,26,.07);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0c120e; --surface:#151e17; --surface2:#1c2820; --ink:#e6f0e8; --muted:#93a89a;
+    --line:#27362c; --accent:#2fbf71; --accent-ink:#07130c; --accent-soft:#173526;
+    --code-bg:#08100b; --code-ink:#a9e8c3; --warn-bg:#2e270e; --warn-ink:#f2d06b; --warn-line:#5c4d16;
+    --err-bg:#331414; --err-ink:#f3a3a3; --err-line:#5f2626;
+    --ok:#2fbf71; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.header-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:-.01em;background:none;border:0;padding:4px 0;color:var(--ink)}
+.brand .dev{color:var(--accent)}
+.brand svg{flex:none}
+.header-spacer{flex:1}
+.lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang-switch button{border:0;background:none;padding:7px 13px;min-height:36px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.lang-switch button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+/* ---------- hero ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{padding:44px 0 8px;text-align:center}
+.hero h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.hero h1 .hl{color:var(--accent)}
+.hero p{margin:0 auto;max-width:620px;color:var(--muted);font-size:1.02rem}
+.search-row{max-width:560px;margin:26px auto 0;position:relative}
+.search-row svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-row input{
+  width:100%;padding:13px 16px 13px 44px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);font-size:1rem;box-shadow:var(--shadow);outline:none;min-height:48px;
+}
+.search-row input:focus{border-color:var(--accent)}
+.privacy-note{margin:14px auto 0;color:var(--muted);font-size:.86rem;display:flex;gap:7px;justify-content:center;align-items:center;flex-wrap:wrap}
+.privacy-note svg{color:var(--accent);flex:none}
+
+/* ---------- chips + grid ---------- */
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:28px 0 20px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;min-height:38px;font-weight:600;font-size:.9rem;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;padding-bottom:56px}
+.card{
+  text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);
+  transition:border-color .15s ease,transform .15s ease;min-height:44px;
+}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card .glyph{
+  width:44px;height:44px;border-radius:11px;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;
+  font-weight:600;font-size:.95rem;flex:none;
+}
+.card h3{margin:2px 0 0;font-size:1.02rem}
+.card p{margin:0;color:var(--muted);font-size:.9rem}
+.no-results{text-align:center;color:var(--muted);padding:40px 0 70px;display:none}
+
+/* ---------- tool view ---------- */
+.tool-view{padding:26px 0 64px;display:none}
+.back-btn{
+  display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);
+  border-radius:999px;padding:8px 16px;min-height:38px;font-weight:600;font-size:.9rem;margin-bottom:20px;
+}
+.tool-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px}
+.tool-head .glyph{width:54px;height:54px;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.1rem;flex:none}
+.tool-head h2{margin:2px 0 4px;font-size:1.5rem;letter-spacing:-.01em}
+.tool-head p{margin:0;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.panel + .panel{margin-top:14px}
+label.f-label{display:block;font-weight:600;font-size:.88rem;margin:0 0 7px}
+textarea.ta,input.in,select.in{
+  width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);
+  padding:11px 13px;outline:none;font-size:.95rem;
+}
+textarea.ta{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;min-height:150px;resize:vertical;line-height:1.55}
+input.in.mono,select.in{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+textarea.ta:focus,input.in:focus,select.in:focus{border-color:var(--accent)}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.btn{
+  border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:9px 17px;
+  min-height:40px;font-weight:600;font-size:.92rem;display:inline-flex;align-items:center;gap:7px;
+}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:active{transform:translateY(1px)}
+.out-wrap{margin-top:16px}
+.out-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.out-head .f-label{margin:0}
+.copy-btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 12px;min-height:34px;font-size:.82rem;font-weight:600;color:var(--muted);flex:none;white-space:nowrap}
+.copy-btn.done{color:var(--ok);border-color:var(--ok)}
+pre.out{
+  margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px 16px;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.87rem;line-height:1.6;
+  white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto;min-height:52px;
+}
+.msg{border-radius:10px;padding:11px 14px;font-size:.9rem;margin-top:14px;display:none}
+.msg.err{display:block;background:var(--err-bg);color:var(--err-ink);border:1px solid var(--err-line)}
+.msg.warn{display:block;background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line)}
+.msg.ok{display:block;background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent)}
+.kv{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:6px}
+.kv dt,.kv dd{margin:0;padding:10px 14px;font-size:.92rem;border-bottom:1px solid var(--line);word-break:break-word}
+.kv dt{background:var(--surface2);font-weight:600}
+.kv dd{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.88rem;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kv dt:last-of-type,.kv dd:last-of-type{border-bottom:0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.opts{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.opt{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;font-weight:500;cursor:pointer;min-height:36px}
+.opt input{width:19px;height:19px;accent-color:var(--accent);margin:0}
+input[type=range]{accent-color:var(--accent);min-height:36px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--surface2);border-radius:11px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.45rem;font-family:"IBM Plex Mono",monospace;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:.82rem;font-weight:600}
+.meter{height:9px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .2s ease}
+.big-out{
+  font-family:"IBM Plex Mono",monospace;font-size:clamp(1rem,3.4vw,1.3rem);word-break:break-all;
+  background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;line-height:1.5;
+}
+.hl-text{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-family:"IBM Plex Mono",monospace;font-size:.9rem;line-height:1.7;white-space:pre-wrap;word-break:break-word;margin-top:14px}
+.hl-text mark{background:var(--accent);color:var(--accent-ink);border-radius:3px;padding:0 2px}
+.swatch-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.swatch{width:52px;height:52px;border-radius:10px;border:1px solid var(--line);cursor:pointer;padding:0}
+.color-pick{display:flex;gap:12px;align-items:stretch}
+.color-pick input[type=color]{width:64px;min-height:48px;border:1px solid var(--line);border-radius:10px;background:none;padding:3px;cursor:pointer}
+.match-list{margin:14px 0 0;padding-left:22px;font-family:"IBM Plex Mono",monospace;font-size:.88rem}
+.match-list li{margin:4px 0;word-break:break-word}
+footer{border-top:1px solid var(--line);padding:26px 20px 40px;text-align:center;color:var(--muted);font-size:.88rem}
+footer .mono{color:var(--accent);font-weight:600}
+@media (max-width:640px){
+  .two-col{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+  .kv dt{border-bottom:0;padding-bottom:2px}
+  .kv dd{padding-top:2px}
+  .hero{padding-top:30px}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card{padding:14px}
+  .card p{font-size:.84rem}
+  .panel{padding:16px}
+}
+@media (max-width:380px){ .grid{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-in">
+    <button class="brand" id="brandBtn" aria-label="BambuDev">
+      <svg width="20" height="30" viewBox="0 0 32 48" aria-hidden="true"><rect x="12" y="1" width="8" height="46" rx="4" fill="#22a35a"/><rect x="12" y="14" width="8" height="3" fill="#0e5c30"/><rect x="12" y="29" width="8" height="3" fill="#0e5c30"/><path d="M20 8c6-4 10-4 12-4-1 4-4 8-12 8z" fill="#2fbf71"/></svg>
+      <span>Bambu<span class="dev">Dev</span></span>
+    </button>
+    <div class="header-spacer"></div>
+    <nav class="lang-switch" aria-label="Language">
+      <button data-lang="pt" aria-pressed="false">PT</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+      <button data-lang="es" aria-pressed="false">ES</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="homeView">
+    <div class="hero">
+      <h1 id="heroTitle"></h1>
+      <p id="heroSub"></p>
+      <div class="search-row">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="searchInput" type="search" autocomplete="off">
+      </div>
+      <p class="privacy-note">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span id="privacyNote"></span>
+      </p>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <p class="no-results" id="noResults"></p>
+  </section>
+
+  <section id="toolView" class="tool-view">
+    <button class="back-btn" id="backBtn"></button>
+    <div class="tool-head">
+      <div class="glyph" id="toolGlyph"></div>
+      <div><h2 id="toolTitle"></h2><p id="toolDesc"></p></div>
+    </div>
+    <div id="toolBody"></div>
+  </section>
+</main>
+
+<footer>
+  <span class="mono">BambuDev</span> · <span id="footerText"></span>
+</footer>
+<script>
+"use strict";
+/* ================= i18n ================= */
+var LANGS = ["pt","en","es"];
+function detectLang(){
+  try{
+    var q = new URLSearchParams(location.search).get("lang");
+    if(q && LANGS.indexOf(q.toLowerCase()) >= 0) return q.toLowerCase();
+    var saved = localStorage.getItem("bambudev-lang");
+    if(saved && LANGS.indexOf(saved) >= 0) return saved;
+  }catch(e){}
+  var nav = (navigator.language || "en").toLowerCase();
+  if(nav.indexOf("pt") === 0) return "pt";
+  if(nav.indexOf("es") === 0) return "es";
+  return "en";
+}
+var lang = detectLang();
+function L(pt,en,es){ return {pt:pt,en:en,es:es}; }
+var STR = {
+  heroTitle: L('Ferramentas de dev e SRE, <span class="hl">sem sair do navegador</span>',
+               'Dev and SRE tools, <span class="hl">right in your browser</span>',
+               'Herramientas de dev y SRE, <span class="hl">sin salir del navegador</span>'),
+  heroSub: L("JSON, JWT, cron, sub-redes, senhas e muito mais. Grátis, sem cadastro e sem enviar nada para servidor.",
+             "JSON, JWT, cron, subnets, passwords and much more. Free, no sign-up, and nothing is sent to a server.",
+             "JSON, JWT, cron, subredes, contraseñas y mucho más. Gratis, sin registro y sin enviar nada a un servidor."),
+  searchPh: L("Buscar ferramenta… (ex.: jwt, cron, senha)","Search tools… (e.g. jwt, cron, password)","Buscar herramienta… (ej.: jwt, cron, contraseña)"),
+  privacy: L("Tudo roda no seu aparelho. Nenhum dado sai daqui.","Everything runs on your device. No data leaves it.","Todo se ejecuta en tu dispositivo. Ningún dato sale de aquí."),
+  all: L("Todas","All","Todas"),
+  noResults: L("Nenhuma ferramenta encontrada para essa busca.","No tools found for that search.","Ninguna herramienta encontrada para esa búsqueda."),
+  back: L("← Todas as ferramentas","← All tools","← Todas las herramientas"),
+  footer: L("feito para quem vive no terminal. Grátis para sempre.","made for people who live in the terminal. Free forever.","hecho para quienes viven en la terminal. Gratis para siempre."),
+  copy: L("Copiar","Copy","Copiar"),
+  copied: L("Copiado ✓","Copied ✓","Copiado ✓"),
+  clear: L("Limpar","Clear","Limpiar"),
+  input: L("Entrada","Input","Entrada"),
+  output: L("Resultado","Output","Resultado"),
+  example: L("Exemplo","Example","Ejemplo"),
+  generate: L("Gerar","Generate","Generar"),
+  convert: L("Converter","Convert","Convertir"),
+  invalid: L("Entrada inválida. Confira e tente de novo.","Invalid input. Check it and try again.","Entrada no válida. Revísala e inténtalo de nuevo."),
+  catData: L("Dados e formatos","Data & formats","Datos y formatos"),
+  catNet: L("Rede e tempo","Network & time","Red y tiempo"),
+  catEnc: L("Codificação e hash","Encoding & hash","Codificación y hash"),
+  catGen: L("Geradores","Generators","Generadores")
+};
+function t(key){ var s = STR[key]; return s ? (s[lang] || s.en) : key; }
+function tt(obj){ return obj[lang] || obj.en; }
+
+var TOOLS = [
+ {id:"json", cat:"catData", glyph:"{ }",
+  name:L("Formatador JSON","JSON Formatter","Formateador JSON"),
+  desc:L("Formatar, validar e minificar JSON com erro apontado.","Format, validate and minify JSON with clear errors.","Formatea, valida y minifica JSON con errores claros."),
+  kw:"json format validate minify pretty validar formatar"},
+ {id:"yaml", cat:"catData", glyph:"⇄",
+  name:L("JSON ⇄ YAML","JSON ⇄ YAML","JSON ⇄ YAML"),
+  desc:L("Converter JSON para YAML e YAML para JSON.","Convert JSON to YAML and YAML to JSON.","Convierte JSON a YAML y YAML a JSON."),
+  kw:"yaml json convert converter kubernetes docker compose"},
+ {id:"jwt", cat:"catData", glyph:"JWT",
+  name:L("Decodificar JWT","JWT Decoder","Decodificar JWT"),
+  desc:L("Ver header, payload e expiração de um token JWT.","Inspect a JWT header, payload and expiration.","Inspecciona el header, payload y expiración de un JWT."),
+  kw:"jwt token decode decodificar auth bearer"},
+ {id:"regex", cat:"catData", glyph:".*",
+  name:L("Testar Regex","Regex Tester","Probar Regex"),
+  desc:L("Testar expressão regular com os matches destacados.","Test a regular expression with highlighted matches.","Prueba una expresión regular con coincidencias destacadas."),
+  kw:"regex regular expression regexp testar"},
+ {id:"counter", cat:"catData", glyph:"Aa",
+  name:L("Contador de texto","Text Counter","Contador de texto"),
+  desc:L("Caracteres, palavras, linhas e tempo de leitura.","Characters, words, lines and reading time.","Caracteres, palabras, líneas y tiempo de lectura."),
+  kw:"count words characters contador palavras caracteres texto"},
+ {id:"subnet", cat:"catNet", glyph:"/24",
+  name:L("Calculadora de sub-rede","Subnet Calculator","Calculadora de subred"),
+  desc:L("Rede, broadcast, faixa de hosts e máscara IPv4.","IPv4 network, broadcast, host range and mask.","Red, broadcast, rango de hosts y máscara IPv4."),
+  kw:"subnet ip cidr ipv4 rede mascara network broadcast"},
+ {id:"cron", cat:"catNet", glyph:"⏱",
+  name:L("Explicar Cron","Cron Explainer","Explicar Cron"),
+  desc:L("Traduzir expressão cron e ver as próximas execuções.","Explain a cron expression and see the next runs.","Explica una expresión cron y muestra las próximas ejecuciones."),
+  kw:"cron crontab schedule agendamento expressao"},
+ {id:"timestamp", cat:"catNet", glyph:"ts",
+  name:L("Timestamp Unix","Unix Timestamp","Timestamp Unix"),
+  desc:L("Converter timestamp para data e data para timestamp.","Convert timestamps to dates and dates to timestamps.","Convierte timestamps a fechas y fechas a timestamps."),
+  kw:"timestamp unix epoch date data converter time"},
+ {id:"base64", cat:"catEnc", glyph:"64",
+  name:L("Base64","Base64","Base64"),
+  desc:L("Codificar e decodificar texto em Base64 (UTF-8).","Encode and decode text as Base64 (UTF-8).","Codifica y decodifica texto en Base64 (UTF-8)."),
+  kw:"base64 encode decode codificar decodificar"},
+ {id:"url", cat:"catEnc", glyph:"%20",
+  name:L("Codificar URL","URL Encoder","Codificar URL"),
+  desc:L("Codificar e decodificar URL e parâmetros.","Encode and decode URLs and parameters.","Codifica y decodifica URL y parámetros."),
+  kw:"url encode decode percent uri codificar"},
+ {id:"hash", cat:"catEnc", glyph:"#",
+  name:L("Hash SHA","SHA Hash","Hash SHA"),
+  desc:L("Gerar SHA-1, SHA-256, SHA-384 e SHA-512 de um texto.","Generate SHA-1, SHA-256, SHA-384 and SHA-512 of a text.","Genera SHA-1, SHA-256, SHA-384 y SHA-512 de un texto."),
+  kw:"hash sha256 sha-256 checksum digest"},
+ {id:"baseconv", cat:"catEnc", glyph:"0x",
+  name:L("Conversor de bases","Base Converter","Conversor de bases"),
+  desc:L("Binário, octal, decimal e hexadecimal.","Binary, octal, decimal and hexadecimal.","Binario, octal, decimal y hexadecimal."),
+  kw:"binary hex decimal octal binario hexadecimal converter"},
+ {id:"uuid", cat:"catGen", glyph:"id",
+  name:L("Gerar UUID","UUID Generator","Generar UUID"),
+  desc:L("UUID v4 aleatórios, um ou vários de uma vez.","Random UUID v4s, one or many at once.","UUID v4 aleatorios, uno o varios a la vez."),
+  kw:"uuid guid gerar generate random"},
+ {id:"password", cat:"catGen", glyph:"***",
+  name:L("Gerador de senha","Password Generator","Generador de contraseñas"),
+  desc:L("Senha forte com tamanho e tipos de caractere à escolha.","Strong passwords with your length and character types.","Contraseñas fuertes con la longitud y tipos que elijas."),
+  kw:"password senha forte strong generate gerar"},
+ {id:"color", cat:"catGen", glyph:"◐",
+  name:L("Conversor de cores","Color Converter","Conversor de colores"),
+  desc:L("HEX, RGB e HSL com paleta de tons.","HEX, RGB and HSL with a shade palette.","HEX, RGB y HSL con paleta de tonos."),
+  kw:"color cor hex rgb hsl converter picker"}
+];
+var CATS = ["catData","catNet","catEnc","catGen"];
+
+/* ================= helpers ================= */
+function $(sel, root){ return (root || document).querySelector(sel); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function copyText(text, btn){
+  function done(){ if(btn){ var old = btn.textContent; btn.textContent = t("copied"); btn.classList.add("done");
+    setTimeout(function(){ btn.textContent = old; btn.classList.remove("done"); }, 1600); } }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea"); ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta); done();
+  }
+}
+function outBlock(label, id){
+  return '<div class="out-wrap"><div class="out-head"><span class="f-label">'+esc(label)+'</span>'+
+    '<button type="button" class="copy-btn" data-copy="'+id+'">'+esc(t("copy"))+'</button></div>'+
+    '<pre class="out" id="'+id+'"></pre></div>';
+}
+function bindCopy(root){
+  root.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var el = document.getElementById(btn.getAttribute("data-copy"));
+      if(el) copyText(el.textContent, btn);
+    });
+  });
+}
+function showMsg(el, text, kind){
+  el.className = "msg" + (text ? " " + (kind || "err") : "");
+  el.textContent = text || "";
+}
+function kvRows(rows){
+  return '<dl class="kv">' + rows.map(function(r){
+    return '<dt>'+esc(r[0])+'</dt><dd><span>'+esc(r[1])+'</span>'+
+      '<button type="button" class="copy-btn" data-copytext="'+esc(r[1])+'">'+esc(t("copy"))+'</button></dd>';
+  }).join("") + '</dl>';
+}
+function bindCopyText(root){
+  root.querySelectorAll("[data-copytext]").forEach(function(btn){
+    btn.addEventListener("click", function(){ copyText(btn.getAttribute("data-copytext"), btn); });
+  });
+}
+function fmtDate(d){
+  try{ return new Intl.DateTimeFormat(lang === "pt" ? "pt-BR" : lang === "es" ? "es-ES" : "en-US",
+    {dateStyle:"full", timeStyle:"medium"}).format(d); }
+  catch(e){ return d.toString(); }
+}
+function relTime(date){
+  var diff = date.getTime() - Date.now();
+  var abs = Math.abs(diff);
+  var units = [[31557600000,L("ano","year","año"),L("anos","years","años")],
+               [2592000000,L("mês","month","mes"),L("meses","months","meses")],
+               [86400000,L("dia","day","día"),L("dias","days","días")],
+               [3600000,L("hora","hour","hora"),L("horas","hours","horas")],
+               [60000,L("minuto","minute","minuto"),L("minutos","minutes","minutos")],
+               [1000,L("segundo","second","segundo"),L("segundos","seconds","segundos")]];
+  for(var i=0;i<units.length;i++){
+    if(abs >= units[i][0]){
+      var n = Math.round(abs / units[i][0]);
+      if(i > 0 && n * units[i][0] >= units[i-1][0]){ i--; n = Math.round(abs / units[i][0]); }
+      var unit = tt(n === 1 ? units[i][1] : units[i][2]);
+      if(lang === "en") return diff > 0 ? "in " + n + " " + unit : n + " " + unit + " ago";
+      if(lang === "es") return diff > 0 ? "en " + n + " " + unit : "hace " + n + " " + unit;
+      return diff > 0 ? "daqui a " + n + " " + unit : "há " + n + " " + unit;
+    }
+  }
+  return tt(L("agora mesmo","just now","ahora mismo"));
+}
+
+/* ================= home ================= */
+var activeCat = "all";
+var currentTool = null;
+function renderHome(){
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : lang === "es" ? "es" : "en";
+  $("#heroTitle").innerHTML = t("heroTitle");
+  $("#heroSub").textContent = t("heroSub");
+  $("#searchInput").placeholder = t("searchPh");
+  $("#privacyNote").textContent = t("privacy");
+  $("#noResults").textContent = t("noResults");
+  $("#footerText").textContent = t("footer");
+  $("#backBtn").textContent = t("back");
+  document.querySelectorAll(".lang-switch button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+  });
+  var chips = $("#chips");
+  chips.innerHTML = "";
+  ["all"].concat(CATS).forEach(function(c){
+    var b = document.createElement("button");
+    b.className = "chip"; b.type = "button";
+    b.textContent = c === "all" ? t("all") : t(c);
+    b.setAttribute("aria-pressed", activeCat === c ? "true" : "false");
+    b.addEventListener("click", function(){ activeCat = c; renderHome(); });
+    chips.appendChild(b);
+  });
+  renderGrid();
+}
+function renderGrid(){
+  var q = ($("#searchInput").value || "").toLowerCase().trim();
+  var grid = $("#grid"); grid.innerHTML = "";
+  var shown = 0;
+  TOOLS.forEach(function(tool){
+    if(activeCat !== "all" && tool.cat !== activeCat) return;
+    var hay = (tool.name.pt + " " + tool.name.en + " " + tool.name.es + " " +
+               tool.desc.pt + " " + tool.desc.en + " " + tool.desc.es + " " + tool.kw).toLowerCase();
+    if(q && hay.indexOf(q) < 0) return;
+    shown++;
+    var card = document.createElement("button");
+    card.className = "card"; card.type = "button";
+    card.innerHTML = '<span class="glyph">'+esc(tool.glyph)+'</span><h3>'+esc(tt(tool.name))+'</h3><p>'+esc(tt(tool.desc))+'</p>';
+    card.addEventListener("click", function(){ openTool(tool.id); });
+    grid.appendChild(card);
+  });
+  $("#noResults").style.display = shown ? "none" : "block";
+}
+function openTool(id){
+  var tool = null;
+  TOOLS.forEach(function(x){ if(x.id === id) tool = x; });
+  if(!tool) return;
+  currentTool = tool;
+  $("#homeView").style.display = "none";
+  $("#toolView").style.display = "block";
+  $("#toolGlyph").textContent = tool.glyph;
+  $("#toolTitle").textContent = tt(tool.name);
+  $("#toolDesc").textContent = tt(tool.desc);
+  document.title = tt(tool.name) + " — BambuDev";
+  var body = $("#toolBody"); body.innerHTML = "";
+  RENDERERS[id](body);
+  bindCopy(body); bindCopyText(body);
+  try{ history.replaceState(null, "", location.pathname + location.search + "#" + id); }catch(e){}
+  window.scrollTo(0, 0);
+}
+function closeTool(){
+  currentTool = null;
+  $("#toolView").style.display = "none";
+  $("#homeView").style.display = "block";
+  document.title = "BambuDev";
+  try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
+  window.scrollTo(0, 0);
+}
+function setLang(newLang){
+  lang = newLang;
+  try{ localStorage.setItem("bambudev-lang", lang); }catch(e){}
+  renderHome();
+  if(currentTool) openTool(currentTool.id);
+}
+document.querySelectorAll(".lang-switch button").forEach(function(b){
+  b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+});
+$("#searchInput").addEventListener("input", renderGrid);
+$("#backBtn").addEventListener("click", closeTool);
+$("#brandBtn").addEventListener("click", closeTool);
+
+
+/* ================= YAML mini engine ================= */
+function yamlEmit(value, indent){
+  indent = indent || 0;
+  var pad = "";
+  for(var i=0;i<indent;i++) pad += "  ";
+  if(value === null || value === undefined) return "null";
+  if(typeof value === "number" || typeof value === "boolean") return String(value);
+  if(typeof value === "string"){
+    if(value === "") return '""';
+    if(/[:#\[\]{}&*!|>'"%@`,]/.test(value) || /^\s|\s$/.test(value) ||
+       /^(true|false|null|yes|no|on|off|~)$/i.test(value) || /^-?\d+(\.\d+)?$/.test(value) ||
+       value.indexOf("\n") >= 0)
+      return JSON.stringify(value);
+    return value;
+  }
+  if(Array.isArray(value)){
+    if(!value.length) return "[]";
+    return value.map(function(item){
+      if(item !== null && typeof item === "object"){
+        var inner = yamlEmit(item, indent + 1);
+        var lines = inner.split("\n");
+        lines[0] = pad + "- " + lines[0].trimStart();
+        return lines.join("\n");
+      }
+      return pad + "- " + yamlEmit(item, 0);
+    }).join("\n");
+  }
+  var keys = Object.keys(value);
+  if(!keys.length) return "{}";
+  return keys.map(function(k){
+    var v = value[k];
+    var key = /^[A-Za-z0-9_-]+$/.test(k) ? k : JSON.stringify(k);
+    if(v !== null && typeof v === "object" && Object.keys(v).length){
+      return pad + key + ":\n" + yamlEmit(v, indent + 1);
+    }
+    return pad + key + ": " + yamlEmit(v, 0);
+  }).join("\n");
+}
+function yamlScalar(s){
+  s = s.trim();
+  if(s === "" || s === "~" || /^null$/i.test(s)) return null;
+  if(/^true$/i.test(s)) return true;
+  if(/^false$/i.test(s)) return false;
+  if(/^-?\d+$/.test(s)) return parseInt(s, 10);
+  if(/^-?\d*\.\d+([eE][+-]?\d+)?$/.test(s) || /^-?\d+[eE][+-]?\d+$/.test(s)) return parseFloat(s);
+  if(s[0] === '"' && s[s.length-1] === '"'){ try{ return JSON.parse(s); }catch(e){ return s.slice(1,-1); } }
+  if(s[0] === "'" && s[s.length-1] === "'") return s.slice(1,-1).replace(/''/g, "'");
+  if(s[0] === "[" && s[s.length-1] === "]"){
+    var inner = s.slice(1,-1).trim();
+    if(!inner) return [];
+    return splitFlow(inner).map(yamlScalar);
+  }
+  if(s[0] === "{" && s[s.length-1] === "}"){
+    var obj = {}, body = s.slice(1,-1).trim();
+    if(!body) return obj;
+    splitFlow(body).forEach(function(pair){
+      var idx = pair.indexOf(":");
+      if(idx > 0) obj[pair.slice(0,idx).trim().replace(/^["']|["']$/g,"")] = yamlScalar(pair.slice(idx+1));
+    });
+    return obj;
+  }
+  return s;
+}
+function splitFlow(s){
+  var parts = [], depth = 0, cur = "", quote = null;
+  for(var i=0;i<s.length;i++){
+    var c = s[i];
+    if(quote){ cur += c; if(c === quote) quote = null; continue; }
+    if(c === '"' || c === "'"){ quote = c; cur += c; continue; }
+    if(c === "[" || c === "{") depth++;
+    if(c === "]" || c === "}") depth--;
+    if(c === "," && depth === 0){ parts.push(cur); cur = ""; continue; }
+    cur += c;
+  }
+  if(cur.trim()) parts.push(cur);
+  return parts;
+}
+function yamlParse(text){
+  var rawLines = text.replace(/\t/g, "  ").split(/\r?\n/);
+  var lines = [];
+  rawLines.forEach(function(line){
+    if(/^\s*(#.*)?$/.test(line)) return;
+    if(/^\s*(---|\.\.\.)\s*$/.test(line)) return;
+    var stripped = line.replace(/\s+#.*$/, "");
+    var indent = stripped.match(/^ */)[0].length;
+    lines.push({indent: indent, text: stripped.trim()});
+  });
+  if(!lines.length) return null;
+  var pos = 0;
+  function parseBlock(indent){
+    if(pos >= lines.length) return null;
+    if(lines[pos].text.indexOf("- ") === 0 || lines[pos].text === "-"){
+      var arr = [];
+      while(pos < lines.length && lines[pos].indent === indent &&
+            (lines[pos].text.indexOf("- ") === 0 || lines[pos].text === "-")){
+        var rest = lines[pos].text === "-" ? "" : lines[pos].text.slice(2);
+        if(rest === ""){
+          pos++;
+          arr.push(pos < lines.length && lines[pos].indent > indent ? parseBlock(lines[pos].indent) : null);
+        } else if(/^[^:\[\]{},]+:(\s|$)/.test(rest)){
+          lines[pos] = {indent: indent + 2, text: rest};
+          arr.push(parseBlock(indent + 2));
+        } else {
+          arr.push(yamlScalar(rest)); pos++;
+        }
+      }
+      return arr;
+    }
+    if(/^[^:\[\]{},]+:(\s|$)/.test(lines[pos].text)){
+      var obj = {};
+      while(pos < lines.length && lines[pos].indent === indent &&
+            /^[^:\[\]{},]+:(\s|$)/.test(lines[pos].text)){
+        var line = lines[pos].text;
+        var idx = line.indexOf(":");
+        var key = line.slice(0, idx).trim().replace(/^["']|["']$/g, "");
+        var rest2 = line.slice(idx + 1).trim();
+        pos++;
+        if(rest2 === ""){
+          obj[key] = (pos < lines.length && lines[pos].indent > indent) ? parseBlock(lines[pos].indent) : null;
+        } else if(rest2 === "|" || rest2 === ">"){
+          var parts = [];
+          while(pos < lines.length && lines[pos].indent > indent){ parts.push(lines[pos].text); pos++; }
+          obj[key] = parts.join(rest2 === "|" ? "\n" : " ");
+        } else {
+          obj[key] = yamlScalar(rest2);
+        }
+      }
+      return obj;
+    }
+    var val = yamlScalar(lines[pos].text); pos++;
+    return val;
+  }
+  return parseBlock(lines[0].indent);
+}
+
+/* ================= tool renderers ================= */
+var RENDERERS = {};
+
+RENDERERS.json = function(body){
+  body.innerHTML =
+    '<div class="panel"><label class="f-label" for="jsonIn">JSON</label>'+
+    '<textarea class="ta" id="jsonIn" spellcheck="false" placeholder=\'{"nome": "Bambu", "ok": true}\'></textarea>'+
+    '<div class="btn-row">'+
+      '<button type="button" class="btn primary" id="jsonFormat">'+esc(tt(L("Formatar","Format","Formatear")))+'</button>'+
+      '<button type="button" class="btn" id="jsonMinify">'+esc(tt(L("Minificar","Minify","Minificar")))+'</button>'+
+      '<button type="button" class="btn" id="jsonValidate">'+esc(tt(L("Validar","Validate","Validar")))+'</button>'+
+      '<button type="button" class="btn" id="jsonExample">'+esc(t("example"))+'</button>'+
+      '<button type="button" class="btn" id="jsonClear">'+esc(t("clear"))+'</button>'+
+    '</div><div class="msg" id="jsonMsg"></div>'+ outBlock(t("output"), "jsonOut") +'</div>';
+  var input = $("#jsonIn", body), out = $("#jsonOut", body), msg = $("#jsonMsg", body);
+  function run(mode){
+    showMsg(msg, "");
+    var raw = input.value.trim();
+    if(!raw){ out.textContent = ""; return; }
+    try{
+      var data = JSON.parse(raw);
+      if(mode === "minify") out.textContent = JSON.stringify(data);
+      else out.textContent = JSON.stringify(data, null, 2);
+      if(mode === "validate")
+        showMsg(msg, tt(L("JSON válido ✓","Valid JSON ✓","JSON válido ✓")), "ok");
+    }catch(e){
+      out.textContent = "";
+      showMsg(msg, tt(L("JSON inválido: ","Invalid JSON: ","JSON no válido: ")) + e.message);
+    }
+  }
+  $("#jsonFormat", body).addEventListener("click", function(){ run("format"); });
+  $("#jsonMinify", body).addEventListener("click", function(){ run("minify"); });
+  $("#jsonValidate", body).addEventListener("click", function(){ run("validate"); });
+  $("#jsonClear", body).addEventListener("click", function(){ input.value=""; out.textContent=""; showMsg(msg,""); input.focus(); });
+  $("#jsonExample", body).addEventListener("click", function(){
+    input.value = '{"servico":"api","replicas":3,"tags":["prod","br"],"limites":{"cpu":"500m","memoria":"512Mi"},"ativo":true}';
+    run("format");
+  });
+  input.addEventListener("input", function(){ run("format"); });
+};
+
+RENDERERS.yaml = function(body){
+  body.innerHTML =
+    '<div class="panel"><div class="two-col">'+
+      '<div><label class="f-label" for="yamlLeft" id="yamlLeftLabel">JSON</label>'+
+      '<textarea class="ta" id="yamlLeft" spellcheck="false" style="min-height:260px"></textarea></div>'+
+      '<div><div class="out-head"><span class="f-label" id="yamlRightLabel">YAML</span>'+
+      '<button type="button" class="copy-btn" data-copy="yamlRight">'+esc(t("copy"))+'</button></div>'+
+      '<pre class="out" id="yamlRight" style="min-height:260px;max-height:none"></pre></div>'+
+    '</div>'+
+    '<div class="btn-row">'+
+      '<button type="button" class="btn primary" id="yamlSwap">'+esc(tt(L("⇄ Inverter direção","⇄ Swap direction","⇄ Invertir dirección")))+'</button>'+
+      '<button type="button" class="btn" id="yamlExample">'+esc(t("example"))+'</button>'+
+      '<button type="button" class="btn" id="yamlClear">'+esc(t("clear"))+'</button>'+
+    '</div><div class="msg" id="yamlMsg"></div></div>';
+  var left = $("#yamlLeft", body), right = $("#yamlRight", body), msg = $("#yamlMsg", body);
+  var dir = "json2yaml";
+  function convert(){
+    showMsg(msg, "");
+    var raw = left.value.trim();
+    if(!raw){ right.textContent = ""; return; }
+    try{
+      if(dir === "json2yaml") right.textContent = yamlEmit(JSON.parse(raw));
+      else right.textContent = JSON.stringify(yamlParse(raw), null, 2);
+    }catch(e){
+      right.textContent = "";
+      showMsg(msg, (dir === "json2yaml"
+        ? tt(L("JSON inválido: ","Invalid JSON: ","JSON no válido: "))
+        : tt(L("YAML inválido: ","Invalid YAML: ","YAML no válido: "))) + e.message);
+    }
+  }
+  $("#yamlSwap", body).addEventListener("click", function(){
+    dir = dir === "json2yaml" ? "yaml2json" : "json2yaml";
+    $("#yamlLeftLabel", body).textContent = dir === "json2yaml" ? "JSON" : "YAML";
+    $("#yamlRightLabel", body).textContent = dir === "json2yaml" ? "YAML" : "JSON";
+    if(right.textContent) left.value = right.textContent;
+    convert();
+  });
+  $("#yamlExample", body).addEventListener("click", function(){
+    left.value = dir === "json2yaml"
+      ? '{\n  "apiVersion": "apps/v1",\n  "kind": "Deployment",\n  "replicas": 3,\n  "containers": [{"name": "api", "image": "nginx:1.27", "ports": [80, 443]}]\n}'
+      : 'apiVersion: apps/v1\nkind: Deployment\nreplicas: 3\ncontainers:\n  - name: api\n    image: nginx:1.27\n    ports:\n      - 80\n      - 443';
+    convert();
+  });
+  $("#yamlClear", body).addEventListener("click", function(){ left.value=""; right.textContent=""; showMsg(msg,""); });
+  left.addEventListener("input", convert);
+};
+
+function b64urlDecode(part){
+  var s = part.replace(/-/g, "+").replace(/_/g, "/");
+  while(s.length % 4) s += "=";
+  var bin = atob(s);
+  var bytes = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder("utf-8").decode(bytes);
+}
+RENDERERS.jwt = function(body){
+  body.innerHTML =
+    '<div class="panel"><label class="f-label" for="jwtIn">JWT</label>'+
+    '<textarea class="ta" id="jwtIn" spellcheck="false" style="min-height:110px" placeholder="eyJhbGciOi…"></textarea>'+
+    '<div class="btn-row"><button type="button" class="btn" id="jwtExample">'+esc(t("example"))+'</button>'+
+    '<button type="button" class="btn" id="jwtClear">'+esc(t("clear"))+'</button></div>'+
+    '<div class="msg warn" style="display:block">'+esc(tt(L(
+      "Apenas decodifica: a assinatura NÃO é validada. Nunca cole token de produção em site que você não confia — aqui nada sai do seu aparelho.",
+      "Decode only: the signature is NOT verified. Never paste a production token into a site you don't trust — here nothing leaves your device.",
+      "Solo decodifica: la firma NO se verifica. Nunca pegues un token de producción en un sitio en el que no confíes — aquí nada sale de tu dispositivo.")))+'</div>'+
+    '<div class="msg" id="jwtMsg"></div><div id="jwtResult"></div></div>';
+  var input = $("#jwtIn", body), msg = $("#jwtMsg", body), result = $("#jwtResult", body);
+  function run(){
+    showMsg(msg, ""); result.innerHTML = "";
+    var raw = input.value.trim();
+    if(!raw) return;
+    var parts = raw.split(".");
+    if(parts.length < 2){
+      showMsg(msg, tt(L("Isso não parece um JWT (esperado header.payload.assinatura).",
+                        "This doesn't look like a JWT (expected header.payload.signature).",
+                        "Esto no parece un JWT (se esperaba header.payload.firma).")));
+      return;
+    }
+    try{
+      var header = JSON.parse(b64urlDecode(parts[0]));
+      var payload = JSON.parse(b64urlDecode(parts[1]));
+      var rows = [];
+      if(payload.exp){
+        var exp = new Date(payload.exp * 1000);
+        var expired = exp.getTime() < Date.now();
+        rows.push([tt(L("Expira em (exp)","Expires (exp)","Expira (exp)")),
+                   fmtDate(exp) + " (" + relTime(exp) + ")" + (expired ? " — " + tt(L("EXPIRADO","EXPIRED","EXPIRADO")) : "")]);
+      }
+      if(payload.iat) rows.push([tt(L("Emitido em (iat)","Issued at (iat)","Emitido (iat)")), fmtDate(new Date(payload.iat * 1000))]);
+      if(payload.nbf) rows.push([tt(L("Válido a partir de (nbf)","Not before (nbf)","Válido desde (nbf)")), fmtDate(new Date(payload.nbf * 1000))]);
+      if(header.alg) rows.push([tt(L("Algoritmo (alg)","Algorithm (alg)","Algoritmo (alg)")), String(header.alg)]);
+      result.innerHTML =
+        (rows.length ? kvRows(rows) : "") +
+        outBlock("Header", "jwtHeader") + outBlock("Payload", "jwtPayload");
+      $("#jwtHeader", body).textContent = JSON.stringify(header, null, 2);
+      $("#jwtPayload", body).textContent = JSON.stringify(payload, null, 2);
+      bindCopy(result); bindCopyText(result);
+    }catch(e){
+      showMsg(msg, tt(L("Não consegui decodificar esse token.","Could not decode that token.","No se pudo decodificar ese token.")));
+    }
+  }
+  input.addEventListener("input", run);
+  $("#jwtClear", body).addEventListener("click", function(){ input.value=""; run(); });
+  $("#jwtExample", body).addEventListener("click", function(){
+    function enc(obj){
+      var s = btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+      return s.replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+    }
+    var now = Math.floor(Date.now()/1000);
+    input.value = enc({alg:"HS256",typ:"JWT"}) + "." +
+      enc({sub:"1234567890",name:"Mario",admin:true,iat:now,exp:now+3600}) + ".assinatura-de-exemplo";
+    run();
+  });
+};
+
+RENDERERS.regex = function(body){
+  body.innerHTML =
+    '<div class="panel">'+
+    '<label class="f-label" for="rxPattern">'+esc(tt(L("Expressão regular","Regular expression","Expresión regular")))+'</label>'+
+    '<input class="in mono" id="rxPattern" spellcheck="false" placeholder="\\b\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}\\b">'+
+    '<div class="opts">'+
+      ["g","i","m","s"].map(function(f){
+        return '<label class="opt"><input type="checkbox" id="rxFlag'+f+'"'+(f==="g"?" checked":"")+'> '+f+'</label>';
+      }).join("")+
+    '</div>'+
+    '<label class="f-label" for="rxText" style="margin-top:16px">'+esc(tt(L("Texto de teste","Test text","Texto de prueba")))+'</label>'+
+    '<textarea class="ta" id="rxText" spellcheck="false" style="min-height:110px"></textarea>'+
+    '<div class="btn-row"><button type="button" class="btn" id="rxExample">'+esc(t("example"))+'</button>'+
+    '<button type="button" class="btn" id="rxClear">'+esc(t("clear"))+'</button></div>'+
+    '<div class="msg" id="rxMsg"></div><div id="rxResult"></div></div>';
+  var pattern = $("#rxPattern", body), text = $("#rxText", body),
+      msg = $("#rxMsg", body), result = $("#rxResult", body);
+  function run(){
+    showMsg(msg, ""); result.innerHTML = "";
+    if(!pattern.value) return;
+    var flags = ["g","i","m","s"].filter(function(f){ return $("#rxFlag"+f, body).checked; }).join("");
+    var re;
+    try{ re = new RegExp(pattern.value, flags.indexOf("g") >= 0 ? flags : flags + "g"); }
+    catch(e){ showMsg(msg, tt(L("Regex inválida: ","Invalid regex: ","Regex no válida: ")) + e.message); return; }
+    var str = text.value, matches = [], m, guard = 0;
+    while((m = re.exec(str)) !== null && guard++ < 500){
+      matches.push(m);
+      if(m[0] === "") re.lastIndex++;
+      if(flags.indexOf("g") < 0) break;
+    }
+    if(!matches.length){
+      showMsg(msg, tt(L("Nenhum match encontrado.","No matches found.","Ninguna coincidencia encontrada.")), "warn");
+      return;
+    }
+    var html = "", last = 0;
+    matches.forEach(function(mm){
+      html += esc(str.slice(last, mm.index)) + "<mark>" + esc(mm[0]) + "</mark>";
+      last = mm.index + mm[0].length;
+    });
+    html += esc(str.slice(last));
+    var list = matches.map(function(mm, i){
+      var groups = mm.slice(1).map(function(g, gi){
+        return " $" + (gi+1) + "=" + (g === undefined ? "∅" : JSON.stringify(g));
+      }).join("");
+      return "<li>" + esc(JSON.stringify(mm[0])) +
+        ' <span style="color:var(--muted)">@' + mm.index + esc(groups) + "</span></li>";
+    }).join("");
+    result.innerHTML =
+      '<p style="margin:16px 0 0;font-weight:600">' + matches.length + " " +
+      esc(tt(matches.length === 1 ? L("match","match","coincidencia") : L("matches","matches","coincidencias"))) + "</p>" +
+      '<div class="hl-text">' + html + "</div>" +
+      '<ol class="match-list">' + list + "</ol>";
+  }
+  [pattern, text].forEach(function(el){ el.addEventListener("input", run); });
+  ["g","i","m","s"].forEach(function(f){ $("#rxFlag"+f, body).addEventListener("change", run); });
+  $("#rxClear", body).addEventListener("click", function(){ pattern.value=""; text.value=""; run(); });
+  $("#rxExample", body).addEventListener("click", function(){
+    pattern.value = "[\\w.]+@[\\w-]+\\.[\\w.]+";
+    text.value = tt(L("Fale com suporte@empresa.com.br ou vendas@loja.com para ajuda.",
+                      "Contact support@company.com or sales@shop.io for help.",
+                      "Escribe a soporte@empresa.es o ventas@tienda.com para ayuda."));
+    run();
+  });
+};
+
+RENDERERS.counter = function(body){
+  body.innerHTML =
+    '<div class="panel"><label class="f-label" for="cntIn">'+esc(tt(L("Texto","Text","Texto")))+'</label>'+
+    '<textarea class="ta" id="cntIn" style="min-height:180px" placeholder="…"></textarea>'+
+    '<div class="stat-grid" id="cntStats"></div></div>';
+  var input = $("#cntIn", body), stats = $("#cntStats", body);
+  function stat(value, label){ return '<div class="stat"><b>'+value+'</b><span>'+esc(label)+'</span></div>'; }
+  function run(){
+    var s = input.value;
+    var words = (s.match(/\S+/g) || []).length;
+    var lines = s === "" ? 0 : s.split(/\r\n|\r|\n/).length;
+    var sentences = (s.match(/[^.!?…]+[.!?…]+/g) || []).length;
+    var paragraphs = s.trim() === "" ? 0 : s.trim().split(/\n\s*\n/).length;
+    var minutes = words / 200;
+    var readTime = words === 0 ? "0 min" : minutes < 1 ? "< 1 min" : Math.round(minutes) + " min";
+    stats.innerHTML =
+      stat(s.length, tt(L("caracteres","characters","caracteres"))) +
+      stat(s.replace(/\s/g,"").length, tt(L("sem espaços","no spaces","sin espacios"))) +
+      stat(words, tt(L("palavras","words","palabras"))) +
+      stat(lines, tt(L("linhas","lines","líneas"))) +
+      stat(sentences, tt(L("frases","sentences","frases"))) +
+      stat(paragraphs, tt(L("parágrafos","paragraphs","párrafos"))) +
+      stat(readTime, tt(L("tempo de leitura","reading time","tiempo de lectura")));
+  }
+  input.addEventListener("input", run);
+  run();
+};
+
+RENDERERS.subnet = function(body){
+  body.innerHTML =
+    '<div class="panel"><label class="f-label" for="subIn">'+esc(tt(L("IP / prefixo (CIDR)","IP / prefix (CIDR)","IP / prefijo (CIDR)")))+'</label>'+
+    '<input class="in mono" id="subIn" spellcheck="false" placeholder="192.168.1.10/24" value="192.168.1.10/24">'+
+    '<div class="msg" id="subMsg"></div><div id="subResult" style="margin-top:16px"></div></div>';
+  var input = $("#subIn", body), msg = $("#subMsg", body), result = $("#subResult", body);
+  function ipToInt(ip){
+    var parts = ip.split(".");
+    if(parts.length !== 4) return null;
+    var n = 0;
+    for(var i=0;i<4;i++){
+      if(!/^\d{1,3}$/.test(parts[i])) return null;
+      var v = parseInt(parts[i], 10);
+      if(v > 255) return null;
+      n = n * 256 + v;
+    }
+    return n;
+  }
+  function intToIp(n){
+    return [Math.floor(n/16777216)%256, Math.floor(n/65536)%256, Math.floor(n/256)%256, n%256].join(".");
+  }
+  function run(){
+    showMsg(msg, ""); result.innerHTML = "";
+    var raw = input.value.trim();
+    if(!raw) return;
+    var m = raw.match(/^([\d.]+)\s*\/\s*(\d{1,2})$/);
+    var ip = m ? ipToInt(m[1]) : null;
+    var prefix = m ? parseInt(m[2], 10) : -1;
+    if(ip === null || prefix < 0 || prefix > 32){
+      showMsg(msg, tt(L("Formato esperado: 192.168.1.10/24 (prefixo de 0 a 32).",
+                        "Expected format: 192.168.1.10/24 (prefix 0–32).",
+                        "Formato esperado: 192.168.1.10/24 (prefijo de 0 a 32).")));
+      return;
+    }
+    var size = Math.pow(2, 32 - prefix);
+    var network = Math.floor(ip / size) * size;
+    var broadcast = network + size - 1;
+    var mask = prefix === 0 ? 0 : 4294967296 - size;
+    var wildcard = size - 1;
+    var firstHost = prefix >= 31 ? network : network + 1;
+    var lastHost = prefix >= 31 ? broadcast : broadcast - 1;
+    var usable = prefix === 32 ? 1 : prefix === 31 ? 2 : size - 2;
+    var fmtNum = function(n){ return n.toLocaleString(lang === "en" ? "en-US" : "pt-BR"); };
+    var rows = [
+      [tt(L("Endereço de rede","Network address","Dirección de red")), intToIp(network) + "/" + prefix],
+      [tt(L("Broadcast","Broadcast","Broadcast")), intToIp(broadcast)],
+      [tt(L("Máscara de sub-rede","Subnet mask","Máscara de subred")), intToIp(mask)],
+      [tt(L("Wildcard","Wildcard mask","Wildcard")), intToIp(wildcard)],
+      [tt(L("Primeiro host","First host","Primer host")), intToIp(firstHost)],
+      [tt(L("Último host","Last host","Último host")), intToIp(lastHost)],
+      [tt(L("Total de endereços","Total addresses","Total de direcciones")), fmtNum(size)],
+      [tt(L("Hosts utilizáveis","Usable hosts","Hosts utilizables")), fmtNum(usable)]
+    ];
+    result.innerHTML = kvRows(rows);
+    bindCopyText(result);
+  }
+  input.addEventListener("input", run);
+  run();
+};
+
+/* ---- cron ---- */
+var MONTH_NAMES = {JAN:1,FEB:2,MAR:3,APR:4,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10,NOV:11,DEC:12};
+var DOW_NAMES = {SUN:0,MON:1,TUE:2,WED:3,THU:4,FRI:5,SAT:6};
+function parseCronField(field, min, max, names){
+  var values = {};
+  var parts = field.split(",");
+  for(var p=0;p<parts.length;p++){
+    var part = parts[p].trim().toUpperCase();
+    if(!part) throw new Error(field);
+    var step = 1, range = part;
+    if(part.indexOf("/") >= 0){
+      var sp = part.split("/");
+      range = sp[0]; step = parseInt(sp[1], 10);
+      if(!(step >= 1)) throw new Error(field);
+    }
+    var lo, hi;
+    function val(x){
+      if(names && names[x] !== undefined) return names[x];
+      if(!/^\d+$/.test(x)) throw new Error(field);
+      return parseInt(x, 10);
+    }
+    if(range === "*" || range === "?"){ lo = min; hi = max; }
+    else if(range.indexOf("-") >= 0){
+      var rp = range.split("-"); lo = val(rp[0]); hi = val(rp[1]);
+    } else { lo = val(range); hi = part.indexOf("/") >= 0 ? max : lo; }
+    if(lo < min || hi > max || lo > hi) throw new Error(field);
+    for(var v=lo; v<=hi; v+=step) values[v] = true;
+  }
+  return Object.keys(values).map(Number).sort(function(a,b){ return a-b; });
+}
+function parseCron(expr){
+  var fields = expr.trim().split(/\s+/);
+  if(fields.length === 6) fields = fields.slice(1); /* tolerate seconds field */
+  if(fields.length !== 5) throw new Error("fields");
+  var dow = parseCronField(fields[4], 0, 7, DOW_NAMES).map(function(d){ return d === 7 ? 0 : d; });
+  return {
+    fields: fields,
+    minute: parseCronField(fields[0], 0, 59),
+    hour: parseCronField(fields[1], 0, 23),
+    dom: parseCronField(fields[2], 1, 31),
+    month: parseCronField(fields[3], 1, 12, MONTH_NAMES),
+    dow: Array.from(new Set(dow)).sort()
+  };
+}
+function cronMatches(c, d){
+  if(c.minute.indexOf(d.getMinutes()) < 0) return false;
+  if(c.hour.indexOf(d.getHours()) < 0) return false;
+  if(c.month.indexOf(d.getMonth() + 1) < 0) return false;
+  var domRestricted = c.fields[2] !== "*" && c.fields[2] !== "?";
+  var dowRestricted = c.fields[4] !== "*" && c.fields[4] !== "?";
+  var domOk = c.dom.indexOf(d.getDate()) >= 0;
+  var dowOk = c.dow.indexOf(d.getDay()) >= 0;
+  if(domRestricted && dowRestricted) return domOk || dowOk;
+  if(domRestricted) return domOk;
+  if(dowRestricted) return dowOk;
+  return true;
+}
+function cronNextRuns(c, count){
+  var runs = [], d = new Date();
+  d.setSeconds(0, 0); d.setMinutes(d.getMinutes() + 1);
+  var limit = 60 * 24 * 366 * 2;
+  for(var i=0;i<limit && runs.length<count;i++){
+    if(cronMatches(c, d)) runs.push(new Date(d.getTime()));
+    d.setMinutes(d.getMinutes() + 1);
+  }
+  return runs;
+}
+function listWords(arr){
+  if(arr.length === 1) return String(arr[0]);
+  var and = tt(L(" e "," and "," y "));
+  return arr.slice(0,-1).join(", ") + and + arr[arr.length-1];
+}
+function explainCron(c){
+  var f = c.fields, parts = [];
+  var weekdays = {
+    pt:["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"],
+    en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    es:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"]}[lang];
+  var months = {
+    pt:["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],
+    en:["January","February","March","April","May","June","July","August","September","October","November","December"],
+    es:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]}[lang];
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  if(f[0] === "*" && f[1] === "*"){
+    parts.push(tt(L("a cada minuto","every minute","cada minuto")));
+  } else if(f[0].indexOf("*/") === 0 && f[1] === "*"){
+    parts.push(tt(L("a cada "+f[0].slice(2)+" minutos","every "+f[0].slice(2)+" minutes","cada "+f[0].slice(2)+" minutos")));
+  } else if(c.minute.length === 1 && c.hour.length >= 1 && c.hour.length <= 12 && f[1] !== "*"){
+    var times = c.hour.map(function(h){ return pad(h) + ":" + pad(c.minute[0]); });
+    parts.push(tt(L("às ","at ","a las ")) + listWords(times));
+  } else {
+    if(f[0] === "*") parts.push(tt(L("a cada minuto","every minute","cada minuto")));
+    else if(f[0].indexOf("*/") === 0)
+      parts.push(tt(L("a cada "+f[0].slice(2)+" minutos","every "+f[0].slice(2)+" minutes","cada "+f[0].slice(2)+" minutos")));
+    else parts.push(tt(L("no minuto ","at minute ","en el minuto ")) + listWords(c.minute));
+    if(f[1] === "*") parts.push(tt(L("de toda hora","of every hour","de cada hora")));
+    else if(f[1].indexOf("*/") === 0)
+      parts.push(tt(L("a cada "+f[1].slice(2)+" horas","every "+f[1].slice(2)+" hours","cada "+f[1].slice(2)+" horas")));
+    else parts.push(tt(L("da hora ","of hour ","de la hora ")) + listWords(c.hour));
+  }
+  var domRestricted = f[2] !== "*" && f[2] !== "?";
+  var dowRestricted = f[4] !== "*" && f[4] !== "?";
+  if(dowRestricted && c.dow.length < 7)
+    parts.push(tt(L("de ","on ","en ")) + listWords(c.dow.map(function(d){ return weekdays[d]; })));
+  if(domRestricted)
+    parts.push(tt(L("no dia ","on day ","el día ")) + listWords(c.dom) + tt(L(" do mês"," of the month"," del mes")));
+  if(f[3] !== "*" && c.month.length < 12)
+    parts.push(tt(L("em ","in ","en ")) + listWords(c.month.map(function(m){ return months[m-1]; })));
+  if(!domRestricted && !dowRestricted && f[3] === "*")
+    parts.push(tt(L("todos os dias","every day","todos los días")));
+  var sentence = parts.join(", ");
+  return sentence.charAt(0).toUpperCase() + sentence.slice(1) + ".";
+}
+RENDERERS.cron = function(body){
+  var presets = [
+    ["* * * * *", L("a cada minuto","every minute","cada minuto")],
+    ["*/15 * * * *", L("a cada 15 min","every 15 min","cada 15 min")],
+    ["0 9 * * 1-5", L("9h, seg–sex","9am, Mon–Fri","9h, lun–vie")],
+    ["30 3 * * 0", L("domingo 3h30","Sun 3:30am","domingo 3:30")],
+    ["0 0 1 * *", L("dia 1º, meia-noite","1st, midnight","día 1, medianoche")]
+  ];
+  body.innerHTML =
+    '<div class="panel"><label class="f-label" for="cronIn">'+esc(tt(L("Expressão cron (minuto hora dia mês dia-da-semana)","Cron expression (minute hour day month weekday)","Expresión cron (minuto hora día mes día-de-semana)")))+'</label>'+
+    '<input class="in mono" id="cronIn" spellcheck="false" value="0 9 * * 1-5" style="font-size:1.1rem;text-align:center">'+
+    '<div class="btn-row" style="justify-content:center">'+
+      presets.map(function(p){ return '<button type="button" class="btn cron-preset" data-expr="'+p[0]+'">'+esc(tt(p[1]))+'</button>'; }).join("")+
+    '</div><div class="msg" id="cronMsg"></div><div id="cronResult"></div></div>';
+  var input = $("#cronIn", body), msg = $("#cronMsg", body), result = $("#cronResult", body);
+  function run(){
+    showMsg(msg, ""); result.innerHTML = "";
+    var raw = input.value.trim();
+    if(!raw) return;
+    var c;
+    try{ c = parseCron(raw); }
+    catch(e){
+      showMsg(msg, tt(L("Expressão cron inválida. Use 5 campos: minuto hora dia mês dia-da-semana.",
+                        "Invalid cron expression. Use 5 fields: minute hour day month weekday.",
+                        "Expresión cron no válida. Usa 5 campos: minuto hora día mes día-de-semana.")));
+      return;
+    }
+    var runs = cronNextRuns(c, 5);
+    result.innerHTML =
+      '<p style="font-size:1.15rem;font-weight:600;margin:20px 0 4px;text-align:center">'+esc(explainCron(c))+'</p>'+
+      '<p class="f-label" style="margin-top:18px">'+esc(tt(L("Próximas execuções (seu fuso)","Next runs (your timezone)","Próximas ejecuciones (tu zona horaria)")))+'</p>'+
+      (runs.length
+        ? '<dl class="kv">' + runs.map(function(d, i){
+            return '<dt>'+(i+1)+'.</dt><dd><span>'+esc(fmtDate(d))+' ('+esc(relTime(d))+')</span></dd>';
+          }).join("") + '</dl>'
+        : '<div class="msg warn" style="display:block">'+esc(tt(L("Nenhuma execução nos próximos 2 anos.","No runs in the next 2 years.","Ninguna ejecución en los próximos 2 años.")))+'</div>');
+  }
+  input.addEventListener("input", run);
+  body.querySelectorAll(".cron-preset").forEach(function(b){
+    b.addEventListener("click", function(){ input.value = b.getAttribute("data-expr"); run(); });
+  });
+  run();
+};
+
+RENDERERS.timestamp = function(body){
+  body.innerHTML =
+    '<div class="panel"><label class="f-label" for="tsIn">'+esc(tt(L("Timestamp Unix (segundos ou milissegundos)","Unix timestamp (seconds or milliseconds)","Timestamp Unix (segundos o milisegundos)")))+'</label>'+
+    '<input class="in mono" id="tsIn" inputmode="numeric" spellcheck="false" placeholder="1735689600">'+
+    '<div class="btn-row"><button type="button" class="btn primary" id="tsNow">'+esc(tt(L("Agora","Now","Ahora")))+'</button></div>'+
+    '<div class="msg" id="tsMsg"></div><div id="tsResult" style="margin-top:16px"></div></div>'+
+    '<div class="panel"><label class="f-label" for="tsDate">'+esc(tt(L("Data e hora → timestamp","Date and time → timestamp","Fecha y hora → timestamp")))+'</label>'+
+    '<input class="in" id="tsDate" type="datetime-local">'+
+    '<div id="tsDateResult" style="margin-top:16px"></div></div>';
+  var input = $("#tsIn", body), msg = $("#tsMsg", body), result = $("#tsResult", body);
+  function run(){
+    showMsg(msg, ""); result.innerHTML = "";
+    var raw = input.value.trim();
+    if(!raw) return;
+    if(!/^-?\d+(\.\d+)?$/.test(raw)){ showMsg(msg, t("invalid")); return; }
+    var n = parseFloat(raw);
+    var ms = Math.abs(n) >= 1e12 ? n : n * 1000;
+    var d = new Date(ms);
+    if(isNaN(d.getTime())){ showMsg(msg, t("invalid")); return; }
+    result.innerHTML = kvRows([
+      [tt(L("Seu fuso","Your timezone","Tu zona horaria")), fmtDate(d)],
+      ["UTC", d.toUTCString()],
+      ["ISO 8601", d.toISOString()],
+      [tt(L("Relativo","Relative","Relativo")), relTime(d)],
+      [tt(L("Segundos","Seconds","Segundos")), String(Math.floor(ms/1000))],
+      [tt(L("Milissegundos","Milliseconds","Milisegundos")), String(Math.floor(ms))]
+    ]);
+    bindCopyText(result);
+  }
+  input.addEventListener("input", run);
+  $("#tsNow", body).addEventListener("click", function(){
+    input.value = String(Math.floor(Date.now()/1000)); run();
+  });
+  var dateInput = $("#tsDate", body), dateResult = $("#tsDateResult", body);
+  function runDate(){
+    dateResult.innerHTML = "";
+    if(!dateInput.value) return;
+    var d = new Date(dateInput.value);
+    if(isNaN(d.getTime())) return;
+    dateResult.innerHTML = kvRows([
+      [tt(L("Segundos","Seconds","Segundos")), String(Math.floor(d.getTime()/1000))],
+      [tt(L("Milissegundos","Milliseconds","Milisegundos")), String(d.getTime())],
+      ["ISO 8601", d.toISOString()]
+    ]);
+    bindCopyText(dateResult);
+  }
+  dateInput.addEventListener("input", runDate);
+  input.value = String(Math.floor(Date.now()/1000));
+  run();
+};
+
+function makeCodec(body, opts){
+  body.innerHTML =
+    '<div class="panel"><label class="f-label" for="cdIn">'+esc(opts.inLabel)+'</label>'+
+    '<textarea class="ta" id="cdIn" spellcheck="false" style="min-height:120px"></textarea>'+
+    (opts.extra || "") +
+    '<div class="btn-row">'+
+      '<button type="button" class="btn primary" id="cdEncode">'+esc(tt(L("Codificar","Encode","Codificar")))+'</button>'+
+      '<button type="button" class="btn" id="cdDecode">'+esc(tt(L("Decodificar","Decode","Decodificar")))+'</button>'+
+      '<button type="button" class="btn" id="cdSwap">'+esc(tt(L("⇄ Usar resultado","⇄ Use result","⇄ Usar resultado")))+'</button>'+
+      '<button type="button" class="btn" id="cdExample">'+esc(t("example"))+'</button>'+
+      '<button type="button" class="btn" id="cdClear">'+esc(t("clear"))+'</button>'+
+    '</div><div class="msg" id="cdMsg"></div>'+ outBlock(t("output"), "cdOut") +'</div>';
+  var input = $("#cdIn", body), out = $("#cdOut", body), msg = $("#cdMsg", body);
+  function run(mode){
+    showMsg(msg, "");
+    var raw = input.value;
+    if(!raw){ out.textContent = ""; return; }
+    try{ out.textContent = mode === "encode" ? opts.encode(raw, body) : opts.decode(raw, body); }
+    catch(e){ out.textContent = ""; showMsg(msg, opts.errText); }
+  }
+  $("#cdEncode", body).addEventListener("click", function(){ run("encode"); });
+  $("#cdDecode", body).addEventListener("click", function(){ run("decode"); });
+  $("#cdSwap", body).addEventListener("click", function(){
+    if(out.textContent){ input.value = out.textContent; out.textContent = ""; }
+  });
+  $("#cdClear", body).addEventListener("click", function(){ input.value=""; out.textContent=""; showMsg(msg,""); });
+  $("#cdExample", body).addEventListener("click", function(){ input.value = opts.example; run("encode"); });
+  input.addEventListener("input", function(){ run("encode"); });
+}
+RENDERERS.base64 = function(body){
+  makeCodec(body, {
+    inLabel: tt(L("Texto ou Base64","Text or Base64","Texto o Base64")),
+    example: tt(L("BambuDev: ferramentas no navegador 🚀","BambuDev: tools in your browser 🚀","BambuDev: herramientas en tu navegador 🚀")),
+    errText: tt(L("Não consegui decodificar: isso não é Base64 válido.","Could not decode: that is not valid Base64.","No se pudo decodificar: no es Base64 válido.")),
+    encode: function(s){
+      var bytes = new TextEncoder().encode(s), bin = "";
+      bytes.forEach(function(b){ bin += String.fromCharCode(b); });
+      return btoa(bin);
+    },
+    decode: function(s){
+      var bin = atob(s.replace(/\s/g, ""));
+      var bytes = new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder("utf-8", {fatal:true}).decode(bytes);
+    }
+  });
+};
+RENDERERS.url = function(body){
+  makeCodec(body, {
+    inLabel: tt(L("Texto ou URL","Text or URL","Texto o URL")),
+    example: "https://exemplo.com/busca?q=senha forte&lang=pt-BR",
+    errText: tt(L("Não consegui decodificar essa URL.","Could not decode that URL.","No se pudo decodificar esa URL.")),
+    extra: '<div class="opts"><label class="opt"><input type="checkbox" id="urlComponent" checked> '+
+      esc(tt(L("Codificar tudo (parâmetro)","Encode everything (parameter)","Codificar todo (parámetro)")))+'</label></div>',
+    encode: function(s, root){
+      return $("#urlComponent", root).checked ? encodeURIComponent(s) : encodeURI(s);
+    },
+    decode: function(s, root){
+      return $("#urlComponent", root).checked ? decodeURIComponent(s) : decodeURI(s);
+    }
+  });
+};
+
+RENDERERS.hash = function(body){
+  body.innerHTML =
+    '<div class="panel"><label class="f-label" for="hashIn">'+esc(tt(L("Texto","Text","Texto")))+'</label>'+
+    '<textarea class="ta" id="hashIn" spellcheck="false" style="min-height:110px"></textarea>'+
+    '<div class="btn-row"><button type="button" class="btn" id="hashExample">'+esc(t("example"))+'</button>'+
+    '<button type="button" class="btn" id="hashClear">'+esc(t("clear"))+'</button></div>'+
+    '<div id="hashResult" style="margin-top:16px"></div></div>';
+  var input = $("#hashIn", body), result = $("#hashResult", body);
+  var algos = ["SHA-1","SHA-256","SHA-384","SHA-512"];
+  function run(){
+    var raw = input.value;
+    if(!raw){ result.innerHTML = ""; return; }
+    if(!(window.crypto && crypto.subtle)){
+      result.innerHTML = '<div class="msg err" style="display:block">'+esc(tt(L(
+        "Seu navegador não liberou a API de criptografia nesta página (precisa de HTTPS).",
+        "Your browser did not expose the crypto API on this page (HTTPS required).",
+        "Tu navegador no expuso la API de criptografía en esta página (requiere HTTPS).")))+'</div>';
+      return;
+    }
+    var data = new TextEncoder().encode(raw);
+    Promise.all(algos.map(function(a){ return crypto.subtle.digest(a, data); })).then(function(buffers){
+      if(input.value !== raw) return;
+      result.innerHTML = kvRows(algos.map(function(a, i){
+        var hex = Array.from(new Uint8Array(buffers[i])).map(function(b){
+          return b.toString(16).padStart(2, "0");
+        }).join("");
+        return [a, hex];
+      }));
+      bindCopyText(result);
+    });
+  }
+  input.addEventListener("input", run);
+  $("#hashClear", body).addEventListener("click", function(){ input.value=""; run(); });
+  $("#hashExample", body).addEventListener("click", function(){ input.value = "bambudev"; run(); });
+};
+
+RENDERERS.baseconv = function(body){
+  body.innerHTML =
+    '<div class="panel"><div class="two-col">'+
+      '<div><label class="f-label" for="bcIn">'+esc(tt(L("Número","Number","Número")))+'</label>'+
+      '<input class="in mono" id="bcIn" spellcheck="false" value="255"></div>'+
+      '<div><label class="f-label" for="bcBase">'+esc(tt(L("Base de origem","Source base","Base de origen")))+'</label>'+
+      '<select class="in" id="bcBase">'+
+        '<option value="2">'+esc(tt(L("Binário (2)","Binary (2)","Binario (2)")))+'</option>'+
+        '<option value="8">'+esc(tt(L("Octal (8)","Octal (8)","Octal (8)")))+'</option>'+
+        '<option value="10" selected>'+esc(tt(L("Decimal (10)","Decimal (10)","Decimal (10)")))+'</option>'+
+        '<option value="16">'+esc(tt(L("Hexadecimal (16)","Hexadecimal (16)","Hexadecimal (16)")))+'</option>'+
+      '</select></div>'+
+    '</div><div class="msg" id="bcMsg"></div><div id="bcResult" style="margin-top:16px"></div></div>';
+  var input = $("#bcIn", body), base = $("#bcBase", body),
+      msg = $("#bcMsg", body), result = $("#bcResult", body);
+  function run(){
+    showMsg(msg, ""); result.innerHTML = "";
+    var raw = input.value.trim().replace(/^0[xXbBoO]/, "");
+    if(!raw) return;
+    var b = parseInt(base.value, 10);
+    var valid = {2:/^-?[01]+$/, 8:/^-?[0-7]+$/, 10:/^-?\d+$/, 16:/^-?[0-9a-fA-F]+$/}[b];
+    if(!valid.test(raw)){
+      showMsg(msg, tt(L("Esse número não é válido na base escolhida.",
+                        "That number is not valid in the chosen base.",
+                        "Ese número no es válido en la base elegida.")));
+      return;
+    }
+    var neg = raw[0] === "-";
+    var digits = neg ? raw.slice(1) : raw;
+    var value;
+    try{ value = BigInt(b === 16 ? "0x" + digits : b === 8 ? "0o" + digits : b === 2 ? "0b" + digits : digits); }
+    catch(e){ showMsg(msg, t("invalid")); return; }
+    var sign = neg ? "-" : "";
+    result.innerHTML = kvRows([
+      [tt(L("Binário","Binary","Binario")), sign + value.toString(2)],
+      [tt(L("Octal","Octal","Octal")), sign + value.toString(8)],
+      [tt(L("Decimal","Decimal","Decimal")), sign + value.toString(10)],
+      [tt(L("Hexadecimal","Hexadecimal","Hexadecimal")), sign + value.toString(16).toUpperCase()]
+    ]);
+    bindCopyText(result);
+  }
+  input.addEventListener("input", run);
+  base.addEventListener("change", run);
+  run();
+};
+
+function genUuid(){
+  if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  var bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  var hex = Array.from(bytes).map(function(b){ return b.toString(16).padStart(2,"0"); }).join("");
+  return hex.slice(0,8)+"-"+hex.slice(8,12)+"-"+hex.slice(12,16)+"-"+hex.slice(16,20)+"-"+hex.slice(20);
+}
+RENDERERS.uuid = function(body){
+  body.innerHTML =
+    '<div class="panel"><div class="opts" style="margin-top:0">'+
+      '<label class="opt">'+esc(tt(L("Quantidade","Quantity","Cantidad")))+
+      ' <input class="in mono" id="uuidQty" type="number" min="1" max="100" value="5" style="width:84px"></label>'+
+      '<label class="opt"><input type="checkbox" id="uuidUpper"> '+esc(tt(L("Maiúsculas","Uppercase","Mayúsculas")))+'</label>'+
+    '</div>'+
+    '<div class="btn-row"><button type="button" class="btn primary" id="uuidGen">'+esc(t("generate"))+'</button></div>'+
+    outBlock("UUID v4", "uuidOut") +'</div>';
+  var out = $("#uuidOut", body);
+  function run(){
+    var qty = Math.max(1, Math.min(100, parseInt($("#uuidQty", body).value, 10) || 1));
+    var upper = $("#uuidUpper", body).checked;
+    var list = [];
+    for(var i=0;i<qty;i++) list.push(upper ? genUuid().toUpperCase() : genUuid());
+    out.textContent = list.join("\n");
+  }
+  $("#uuidGen", body).addEventListener("click", run);
+  $("#uuidUpper", body).addEventListener("change", run);
+  $("#uuidQty", body).addEventListener("change", run);
+  run();
+};
+
+RENDERERS.password = function(body){
+  body.innerHTML =
+    '<div class="panel">'+
+    '<div class="big-out" id="pwOut"></div>'+
+    '<div class="meter"><i id="pwMeter"></i></div>'+
+    '<p id="pwInfo" style="color:var(--muted);font-size:.9rem;margin:8px 0 0"></p>'+
+    '<label class="f-label" for="pwLen" style="margin-top:18px">'+esc(tt(L("Tamanho","Length","Longitud")))+
+    ': <span class="mono" id="pwLenVal">20</span></label>'+
+    '<input type="range" id="pwLen" min="6" max="64" value="20" style="width:100%">'+
+    '<div class="opts">'+
+      '<label class="opt"><input type="checkbox" id="pwLower" checked> a-z</label>'+
+      '<label class="opt"><input type="checkbox" id="pwUpper" checked> A-Z</label>'+
+      '<label class="opt"><input type="checkbox" id="pwDigits" checked> 0-9</label>'+
+      '<label class="opt"><input type="checkbox" id="pwSymbols" checked> !@#$…</label>'+
+      '<label class="opt"><input type="checkbox" id="pwAmbiguous"> '+esc(tt(L("Evitar ambíguos (l, 1, O, 0)","Avoid ambiguous (l, 1, O, 0)","Evitar ambiguos (l, 1, O, 0)")))+'</label>'+
+    '</div>'+
+    '<div class="btn-row">'+
+      '<button type="button" class="btn primary" id="pwGen">'+esc(tt(L("Gerar outra","Generate another","Generar otra")))+'</button>'+
+      '<button type="button" class="btn" id="pwCopy">'+esc(t("copy"))+'</button>'+
+    '</div>'+
+    '<div class="msg warn" style="display:block">'+esc(tt(L(
+      "Gerada no seu aparelho com aleatoriedade criptográfica. Guarde num gerenciador de senhas.",
+      "Generated on your device with cryptographic randomness. Store it in a password manager.",
+      "Generada en tu dispositivo con aleatoriedad criptográfica. Guárdala en un gestor de contraseñas.")))+'</div>'+
+    '</div>';
+  var out = $("#pwOut", body), meter = $("#pwMeter", body), info = $("#pwInfo", body);
+  function charset(){
+    var sets = [];
+    if($("#pwLower", body).checked) sets.push("abcdefghijklmnopqrstuvwxyz");
+    if($("#pwUpper", body).checked) sets.push("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+    if($("#pwDigits", body).checked) sets.push("0123456789");
+    if($("#pwSymbols", body).checked) sets.push("!@#$%^&*()-_=+[]{};:,.?");
+    var all = sets.join("");
+    if($("#pwAmbiguous", body).checked) all = all.replace(/[l1O0]/g, "");
+    return {sets: sets, all: all};
+  }
+  function pick(str){
+    var limit = Math.floor(256 / str.length) * str.length, buf = new Uint8Array(1);
+    do{ crypto.getRandomValues(buf); }while(buf[0] >= limit);
+    return str[buf[0] % str.length];
+  }
+  function run(){
+    var len = parseInt($("#pwLen", body).value, 10);
+    $("#pwLenVal", body).textContent = len;
+    var cs = charset();
+    if(!cs.all){
+      out.textContent = "—";
+      info.textContent = tt(L("Escolha pelo menos um tipo de caractere.","Pick at least one character type.","Elige al menos un tipo de carácter."));
+      meter.style.width = "0%";
+      return;
+    }
+    var chars = [];
+    cs.sets.forEach(function(set){
+      var s = $("#pwAmbiguous", body).checked ? set.replace(/[l1O0]/g, "") : set;
+      if(s) chars.push(pick(s));
+    });
+    while(chars.length < len) chars.push(pick(cs.all));
+    chars = chars.slice(0, len);
+    for(var i=chars.length-1;i>0;i--){
+      var j = Math.floor(Math.random() * (i+1));
+      var tmp = chars[i]; chars[i] = chars[j]; chars[j] = tmp;
+    }
+    out.textContent = chars.join("");
+    var bits = Math.round(len * Math.log2(cs.all.length));
+    var label = bits < 50 ? tt(L("fraca","weak","débil"))
+      : bits < 80 ? tt(L("razoável","fair","aceptable"))
+      : bits < 110 ? tt(L("forte","strong","fuerte"))
+      : tt(L("muito forte","very strong","muy fuerte"));
+    info.textContent = "~" + bits + " bits · " + label;
+    meter.style.width = Math.min(100, bits / 1.4) + "%";
+    meter.style.background = bits < 50 ? "#d64545" : bits < 80 ? "#e0a800" : "var(--accent)";
+  }
+  ["pwLen","pwLower","pwUpper","pwDigits","pwSymbols","pwAmbiguous"].forEach(function(id){
+    $("#"+id, body).addEventListener("input", run);
+  });
+  $("#pwGen", body).addEventListener("click", run);
+  $("#pwCopy", body).addEventListener("click", function(){ copyText(out.textContent, this); });
+  run();
+};
+
+RENDERERS.color = function(body){
+  body.innerHTML =
+    '<div class="panel"><label class="f-label" for="colHex">HEX</label>'+
+    '<div class="color-pick">'+
+      '<input type="color" id="colPick" value="#178a4c" aria-label="color">'+
+      '<input class="in mono" id="colHex" spellcheck="false" value="#178a4c" style="flex:1">'+
+    '</div>'+
+    '<div class="msg" id="colMsg"></div>'+
+    '<div id="colResult" style="margin-top:16px"></div>'+
+    '<p class="f-label" style="margin-top:20px">'+esc(tt(L("Tons (clique para usar)","Shades (click to use)","Tonos (clic para usar)")))+'</p>'+
+    '<div class="swatch-row" id="colSwatches"></div></div>';
+  var pick = $("#colPick", body), hexIn = $("#colHex", body),
+      msg = $("#colMsg", body), result = $("#colResult", body), swatches = $("#colSwatches", body);
+  function parseHex(s){
+    s = s.trim().replace(/^#/, "");
+    if(/^[0-9a-fA-F]{3}$/.test(s)) s = s.split("").map(function(c){ return c+c; }).join("");
+    if(!/^[0-9a-fA-F]{6}$/.test(s)) return null;
+    return [parseInt(s.slice(0,2),16), parseInt(s.slice(2,4),16), parseInt(s.slice(4,6),16)];
+  }
+  function toHex(r,g,b){
+    return "#" + [r,g,b].map(function(v){
+      return Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0");
+    }).join("").toUpperCase();
+  }
+  function run(fromPick){
+    showMsg(msg, "");
+    var rgb = parseHex(fromPick ? pick.value : hexIn.value);
+    if(!rgb){ showMsg(msg, tt(L("HEX inválido. Exemplo: #178A4C","Invalid HEX. Example: #178A4C","HEX no válido. Ejemplo: #178A4C"))); return; }
+    var r = rgb[0], g = rgb[1], b = rgb[2];
+    var hex = toHex(r,g,b);
+    if(fromPick) hexIn.value = hex; else pick.value = hex;
+    var rn=r/255, gn=g/255, bn=b/255;
+    var max=Math.max(rn,gn,bn), min=Math.min(rn,gn,bn), d=max-min;
+    var h=0;
+    if(d){ if(max===rn) h=((gn-bn)/d)%6; else if(max===gn) h=(bn-rn)/d+2; else h=(rn-gn)/d+4; h*=60; if(h<0) h+=360; }
+    var l=(max+min)/2, s=d===0?0:d/(1-Math.abs(2*l-1));
+    result.innerHTML = kvRows([
+      ["HEX", hex],
+      ["RGB", "rgb(" + r + ", " + g + ", " + b + ")"],
+      ["HSL", "hsl(" + Math.round(h) + ", " + Math.round(s*100) + "%, " + Math.round(l*100) + "%)"]
+    ]);
+    bindCopyText(result);
+    swatches.innerHTML = "";
+    [0.75,0.55,0.35,0.18,0,-0.18,-0.35,-0.55].forEach(function(f){
+      var nr = f > 0 ? r + (255-r)*f : r*(1+f);
+      var ng = f > 0 ? g + (255-g)*f : g*(1+f);
+      var nb = f > 0 ? b + (255-b)*f : b*(1+f);
+      var shade = toHex(nr,ng,nb);
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "swatch";
+      btn.style.background = shade; btn.title = shade; btn.setAttribute("aria-label", shade);
+      btn.addEventListener("click", function(){ hexIn.value = shade; run(false); });
+      swatches.appendChild(btn);
+    });
+  }
+  pick.addEventListener("input", function(){ run(true); });
+  hexIn.addEventListener("input", function(){ run(false); });
+  run(false);
+};
+
+/* ================= init ================= */
+renderHome();
+(function(){
+  var hash = (location.hash || "").replace("#", "");
+  if(hash && RENDERERS[hash]) openTool(hash);
+})();
+</script>
+</body>
+</html>
