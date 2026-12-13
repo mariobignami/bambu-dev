@@ -78,7 +78,7 @@ header{
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;padding-bottom:56px}
 .card{
-  text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  color:inherit;text-decoration:none;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);
   transition:border-color .15s ease,transform .15s ease;min-height:44px;
 }
@@ -196,7 +196,7 @@ footer nav.fam-nav a.current{color:var(--ink);background:var(--accent-soft);bord
 .quick h2{font-size:.92rem;margin:16px 0 9px;display:flex;align-items:center;gap:8px}
 .quick h2 .clear-recents{margin-left:auto;border:0;background:none;color:var(--muted);font-size:.8rem;font-weight:600;padding:4px 6px;min-height:32px}
 .quick-row{display:flex;gap:8px;flex-wrap:wrap}
-.quick-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);
+.quick-pill{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);
   border-radius:999px;padding:7px 14px 7px 8px;min-height:38px;font-weight:600;font-size:.88rem;box-shadow:var(--shadow)}
 .quick-pill .glyph{width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
   display:inline-flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;flex:none}
@@ -368,6 +368,7 @@ footer nav.fam-nav a.current{color:var(--ink);background:var(--accent-soft);bord
 <div class="ad-slot"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5726177251340565" data-ad-format="auto" data-full-width-responsive="true"></ins>
 <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
 
+<!-- bambu:seo-tool -->
 <footer>
   <div class="fam-title" id="famTitle">Família Bambu</div>
   <nav class="fam-nav" aria-label="Bambu">
@@ -673,10 +674,11 @@ function renderQuick(){
     var row = document.createElement("div"); row.className = "quick-row";
     ids.forEach(function(id){
       var tool = toolById(id); if(!tool) return;
-      var pill = document.createElement("button");
-      pill.type = "button"; pill.className = "quick-pill";
+      var pill = document.createElement("a");
+      pill.className = "quick-pill";
+      pill.href = "/dev/" + BAMBU_TOOL_SLUGS[tool.id] + "/";
       pill.innerHTML = '<span class="glyph">'+esc(tool.glyph)+'</span>'+esc(tt(tool.name));
-      pill.addEventListener("click", function(){ openTool(tool.id); });
+      pill.addEventListener("click", function(ev){ ev.preventDefault(); openTool(tool.id); bambuPushTool(tool.id); });
       row.appendChild(pill);
     });
     box.appendChild(row);
@@ -731,10 +733,11 @@ function renderGrid(){
     shown++;
     var wrap = document.createElement("div");
     wrap.className = "card-wrap";
-    var card = document.createElement("button");
-    card.className = "card"; card.type = "button";
+    var card = document.createElement("a");
+    card.className = "card";
+    card.href = "/dev/" + BAMBU_TOOL_SLUGS[tool.id] + "/";
     card.innerHTML = '<span class="glyph">'+esc(tool.glyph)+'</span><h3>'+esc(tt(tool.name))+'</h3><p>'+esc(tt(tool.desc))+'</p>';
-    card.addEventListener("click", function(){ openTool(tool.id); });
+    card.addEventListener("click", function(ev){ ev.preventDefault(); openTool(tool.id); bambuPushTool(tool.id); });
     wrap.appendChild(card);
     wrap.appendChild(starBtn(tool));
     grid.appendChild(wrap);
@@ -757,7 +760,7 @@ function openTool(id){
   var body = $("#toolBody"); body.innerHTML = "";
   RENDERERS[id](body);
   bindCopy(body); bindCopyText(body);
-  try{ history.replaceState(null, "", location.pathname + location.search + "#" + id); }catch(e){}
+  if(!/^\/dev\//.test(location.pathname)) try{ history.replaceState(null, "", location.pathname + location.search + "#" + id); }catch(e){}
   window.scrollTo(0, 0);
 }
 function closeTool(){
@@ -779,9 +782,9 @@ document.querySelectorAll(".lang-switch button").forEach(function(b){
   b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
 });
 $("#searchInput").addEventListener("input", renderGrid);
-$("#backBtn").addEventListener("click", closeTool);
+$("#backBtn").addEventListener("click", function(){ closeTool(); bambuPushHome(); });
 $("#toolStar").addEventListener("click", function(){ if(currentTool) toggleFav(currentTool.id); });
-$("#brandBtn").addEventListener("click", closeTool);
+$("#brandBtn").addEventListener("click", function(){ closeTool(); bambuPushHome(); });
 
 
 /* ================= YAML mini engine ================= */
@@ -2383,11 +2386,38 @@ RENDERERS.token = function(body){
   run();
 };
 
+/* ---------- páginas por ferramenta (Portal Bambu) ---------- */
+var BAMBU_TOOL_SLUGS={"json":"formatador-json","yaml":"json-para-yaml","jwt":"decodificar-jwt","regex":"testar-regex","counter":"contador-de-caracteres","subnet":"calculadora-de-sub-rede","cron":"explicador-cron","timestamp":"conversor-timestamp","base64":"base64","url":"url-encode","hash":"gerador-de-hash","baseconv":"converter-bases-numericas","uuid":"gerador-de-uuid","password":"gerador-de-senha","color":"conversor-de-cores","chmod":"calculadora-chmod","http":"codigos-http","diff":"comparar-textos-diff","case":"converter-caixa-de-texto","jsoncsv":"json-para-csv","token":"gerador-de-token"};
+var BAMBU_SLUG_TOOLS={}; Object.keys(BAMBU_TOOL_SLUGS).forEach(function(k){BAMBU_SLUG_TOOLS[BAMBU_TOOL_SLUGS[k]]=k;});
+var BAMBU_DEFAULT_TITLE=document.title;
+function bambuToolFromUrl(){
+  if(window.__BAMBU_INITIAL_TOOL__&&BAMBU_TOOL_SLUGS[window.__BAMBU_INITIAL_TOOL__])return window.__BAMBU_INITIAL_TOOL__;
+  var m=location.pathname.match(/\/dev\/([^\/]+)\/?$/);
+  return m&&BAMBU_SLUG_TOOLS[m[1]]?BAMBU_SLUG_TOOLS[m[1]]:null;
+}
+function bambuToolTitle(id){
+  var tool=toolById(id);
+  if(tool)document.title=tt(tool.name)+" online grátis | BambuDev";
+}
+function bambuPushTool(id){
+  var slug=BAMBU_TOOL_SLUGS[id]; if(!slug)return;
+  if(location.pathname!==("/dev/"+slug+"/"))history.pushState({bambuTool:id},"","/dev/"+slug+"/"+location.search);
+  bambuToolTitle(id);
+}
+function bambuPushHome(){
+  if(/^\/dev\/[^\/]+\/?$/.test(location.pathname))history.pushState({bambuTool:null},"","/dev/"+location.search);
+  document.title=BAMBU_DEFAULT_TITLE;
+}
+window.addEventListener("popstate",function(e){
+  var id=(e.state&&e.state.bambuTool)||bambuToolFromUrl();
+  if(id){ openTool(id); bambuToolTitle(id); } else { closeTool(); }
+});
 /* ================= init ================= */
 renderHome();
 (function(){
   var hash = (location.hash || "").replace("#", "");
-  if(hash && RENDERERS[hash]) openTool(hash);
+  var initial = bambuToolFromUrl() || (hash && RENDERERS[hash] ? hash : null);
+  if(initial){ openTool(initial); bambuToolTitle(initial); }
 })();
 </script>
 </body>
